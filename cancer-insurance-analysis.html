@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《豪愛守護》防癌終身健康保險｜保單分析與家庭討論報告</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-dark: #1e3a8a;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+      color: #ffffff;
+      padding: 2.2rem 1.25rem 2.5rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      opacity: 0.94;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Sticky Navigation */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-scroll {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      gap: 0.4rem;
+      padding: 0.65rem 1rem;
+      scrollbar-width: none;
+    }
+
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-link {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus {
+      color: var(--primary);
+      background: var(--primary-light);
+      border-color: #bfdbfe;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3.5rem;
+    }
+
+    section {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem 1.25rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      scroll-margin-top: 4.5rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin: 1.25rem 0 0.65rem;
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+      color: var(--text);
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .kpi-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+      border-left: 4px solid;
+      font-size: 0.96rem;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .callout-warning {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+    }
+
+    .callout-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .callout-success {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .callout strong {
+      display: inline-block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Responsive Tables */
+    .table-hint {
+      display: none;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      text-align: right;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      padding: 0.78rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafcff;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      margin-top: 0.25rem;
+    }
+
+    .tag-pos {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .tag-neg {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .tag-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    /* Interactive Calculator */
+    .calc-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.15rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .calc-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+      font-size: 1rem;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .calc-field input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      font-size: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .calc-field input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .calc-actions {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .btn-reset {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: #cbd5e1;
+    }
+
+    /* Two-column cards for Pros/Cons */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .card-pro, .card-con {
+      border-radius: 12px;
+      padding: 1.15rem;
+      border: 1px solid;
+    }
+
+    .card-pro {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .card-con {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .card-pro h3 {
+      color: var(--success);
+      margin-top: 0;
+    }
+
+    .card-con h3 {
+      color: var(--danger);
+      margin-top: 0;
+    }
+
+    .styled-list {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .styled-list li {
+      margin-bottom: 0.65rem;
+    }
+
+    .styled-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Blind Spot Cards */
+    .blindspot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .blindspot-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--warning);
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+
+    .blindspot-card h3 {
+      margin-top: 0;
+      font-size: 1.03rem;
+      color: #92400e;
+    }
+
+    /* Pitch / Counter Cards */
+    .pitch-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.9rem;
+      background: var(--surface-alt);
+    }
+
+    .pitch-quote {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.45rem;
+      font-size: 1rem;
+    }
+
+    .pitch-truth {
+      font-size: 0.94rem;
+      color: var(--danger);
+      margin-bottom: 0.5rem;
+    }
+
+    .pitch-reply {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--success);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.94rem;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin-top: 0.5rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.65rem;
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .checklist li:hover {
+      background: #f1f5f9;
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin-top: 0.25rem;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist li.checked {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 1rem 1.25rem 2.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 1.75rem 1rem 2rem;
+      }
+
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+
+      section {
+        padding: 1.2rem 1rem;
+      }
+
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .table-hint {
+        display: block;
+      }
+
+      table {
+        font-size: 0.88rem;
+      }
+
+      th, td {
+        padding: 0.65rem 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge-row">
+        <span class="hero-badge">29 歲男性評估</span>
+        <span class="hero-badge">月繳約 2,500～2,640 元</span>
+        <span class="hero-badge">繳費 20 年・保障至 95 歲</span>
+      </div>
+      <h1>《豪愛守護》防癌終身健康保險 (C*A)<br />保單分析與家庭討論報告</h1>
+      <p>核心定位：這是一張<strong>「還本型（含壽險）＋ 終身一次給付型」</strong>的男性專屬癌症險。確診給一筆現金，沒生病或身故退還總繳保費 × 1.06 倍（扣除已領理賠）。</p>
+    </div>
+  </header>
+
+  <!-- Sticky Nav -->
+  <nav class="sticky-nav" aria-label="章節導覽">
+    <div class="nav-scroll">
+      <a class="nav-link" href="#overview">1. 給付白話翻譯</a>
+      <a class="nav-link" href="#actuarial">2. 互動精算表</a>
+      <a class="nav-link" href="#blindspots">3. 三大效益盲點</a>
+      <a class="nav-link" href="#pros-cons">4. 優缺點與適合族群</a>
+      <a class="nav-link" href="#questions">5. 話術破解與必問 5 題</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Section 1: Overview & Coverage Translation -->
+    <section id="overview">
+      <h2>1. 給付內容白話翻譯（以保額 100 萬為例）</h2>
+      <p class="muted">這張保單不是傳統「住院一天賠多少」的療程型，而是確診癌症先給一筆現金。以下將 DM 條款換算成實際拿到手的金額：</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">預估年繳 / 20 年總繳</div>
+          <div class="kpi-value" id="kpi-total">約 60 萬元</div>
+          <div class="kpi-sub" id="kpi-annual">年繳約 30,000 元（月繳約 2,640 元）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">一般重度癌症（含肺/肝/胃癌）</div>
+          <div class="kpi-value" id="kpi-heavy">100 萬元</div>
+          <div class="kpi-sub">第 2 保單年度起生效（限 1 次）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">男性特定重度癌症（9 項）</div>
+          <div class="kpi-value" id="kpi-special">150 萬元</div>
+          <div class="kpi-sub">含大腸癌、攝護腺癌等（基本＋加碼 50%）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">沒生病身故 / 95 歲滿期</div>
+          <div class="kpi-value" id="kpi-refund">63.6 萬元</div>
+          <div class="kpi-sub">總繳保費 × 1.06 倍（須扣除已領理賠）</div>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>先釐清兩個常見誤會：</strong><br />
+        1. <strong>肺癌、肝癌、胃癌都有賠！</strong> 台灣癌症險採概括認定，只要符合「癌症（重度）」定義（不屬於初期/輕度），上百種癌症皆領基本重度保額（1 倍）；DM 中間列的 9 項是「額外多賠 50% 的加碼名單」。<br />
+        2. <strong>沒活到 95 歲錢不會白繳！</strong> 若中途身故且沒把理賠領完，一樣會退還「總繳保費 × 1.06 倍（扣除已領金額）」給受益人。
+      </div>
+
+      <div class="table-hint">← 表格可左右滑動檢視 →</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>保單項目</th>
+              <th>實際能領多少（以保額 100 萬為例）</th>
+              <th>需要注意的隱藏條件</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>初期 / 輕度癌症</strong></td>
+              <td><strong>10 萬元</strong>（保額 × 10%）</td>
+              <td>限 1 次；<strong>第 1 保單年度內確診只退「年繳保費 × 1.06 倍」</strong>，不賠保額。</td>
+            </tr>
+            <tr>
+              <td><strong>一般重度癌症</strong><br /><span class="muted">肺癌、肝癌、胃癌等</span></td>
+              <td><strong>100 萬元</strong>（保額與「總繳保費 × 1.06」取大者）</td>
+              <td>限 1 次；同樣須 <strong>第 2 保單年度起</strong> 才按保額理賠，第 1 年只退保費 × 1.06 倍。</td>
+            </tr>
+            <tr>
+              <td><strong>男性特定重度癌症</strong><br /><span class="muted">限 9 項 ICD-10 項目</span></td>
+              <td><strong>額外再多領 50 萬元</strong>（合計最高 150 萬）</td>
+              <td>限 1 次，須第 2 保單年度起生效。涵蓋結腸/直腸/肛門、攝護腺、睪丸、陰莖、膀胱等惡性腫瘤。</td>
+            </tr>
+            <tr>
+              <td><strong>特定手術</strong></td>
+              <td><strong>2 萬元</strong>（保額 × 2%）</td>
+              <td>限 1 次；8 項全都是<strong>攝護腺 / 前列腺</strong>相關手術。</td>
+            </tr>
+            <tr>
+              <td><strong>特定傷病</strong></td>
+              <td><strong>10 萬元</strong>（保額 × 10%）</td>
+              <td>限 1 次；僅限「意外嚴重頭部創傷（滿 6 個月後確診）」或「意外嚴重第三度燒燙傷」。</td>
+            </tr>
+            <tr>
+              <td><strong>身故 / 祝壽保險金</strong></td>
+              <td><strong>總繳保費 × 1.06 倍</strong>（扣除上述已領金額）</td>
+              <td>若前面已領過 100 萬癌症金，身故金就會被扣完，不是額外多送一筆壽險。</td>
+            </tr>
+            <tr>
+              <td><strong>豁免保費</strong></td>
+              <td>後續保費免繳，保障繼續有效</td>
+              <td>須符合「首次重度癌症」或「1～6 級意外失能」之一。</td>
+            </tr>
+            <tr>
+              <td><strong>外溢折扣</strong></td>
+              <td>次年續期保費 <strong>折 1%（打 99 折）</strong></td>
+              <td>須於指定期間完成健康檢查並提供報告。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Actuarial Table -->
+    <section id="actuarial">
+      <h2>2. 各年期精算表與機會成本試算</h2>
+      <p class="muted">拿到業務員的實際報價後，可以直接修改下方數字，底下的「各年期理賠精算表」與「投資機會成本表」會即時重算：</p>
+
+      <div class="calc-box">
+        <div class="calc-title">互動試算參數（預設為 29～30 歲男性常見試算值）</div>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="input-annual">年繳保費（元）</label>
+            <input type="number" id="input-annual" value="30000" step="1000" min="5000" />
+          </div>
+          <div class="calc-field">
+            <label for="input-coverage">投保保額（元）</label>
+            <input type="number" id="input-coverage" value="1000000" step="100000" min="100000" />
+          </div>
+          <div class="calc-field">
+            <label for="input-term">對照組：定期險年費（元）</label>
+            <input type="number" id="input-term" value="5000" step="500" min="0" />
+          </div>
+          <div class="calc-field">
+            <label for="input-rate">省下保費投資年化報酬率（%）</label>
+            <input type="number" id="input-rate" value="5" step="0.5" min="1" max="15" />
+          </div>
+        </div>
+        <div class="calc-actions">
+          <span class="muted" id="calc-note">目前設定：20 年總繳 60.0 萬｜每月省下約 2,083 元（年省 2.5 萬）可投入複利</span>
+          <button type="button" class="btn-reset" id="btn-reset">恢復預設值</button>
+        </div>
+      </div>
+
+      <h3>表 A：繳費第 5 / 10 / 15 / 20 年「已繳保費 vs. 疾病理賠」</h3>
+      <p class="muted"><strong>淨多拿 ＝ 理賠金額 − 累計已繳保費</strong>（也就是扣掉自己繳的錢後，保險公司真正額外貼補你的救命錢）。</p>
+      <div class="table-hint">← 表格可左右滑動檢視 →</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>繳費滿幾年<br /><span style="font-weight:400;font-size:0.8rem;">（當時年齡）</span></th>
+              <th class="num">累計已繳保費</th>
+              <th class="num">初期 / 輕度癌症<br /><span style="font-weight:400;font-size:0.8rem;">（原位癌、第一期）</span></th>
+              <th class="num">一般重度癌症<br /><span style="font-weight:400;font-size:0.8rem;">（肺/肝/胃癌等）</span></th>
+              <th class="num">男性特定重度癌<br /><span style="font-weight:400;font-size:0.8rem;">（大腸/攝護腺等）</span></th>
+              <th class="num">沒生病身故 / 95歲<br /><span style="font-weight:400;font-size:0.8rem;">（總繳 × 1.06）</span></th>
+            </tr>
+          </thead>
+          <tbody id="actuarial-tbody">
+            <!-- JS populated -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-warning">
+        <strong>其他常見狀況理賠：</strong><br />
+        • <strong>非癌症重大疾病</strong>（中風、心肌梗塞、洗腎、失智等）：<strong>0 元（完全不賠）</strong>。<br />
+        • <strong>豁免保費紅利</strong>：若在繳費期間（例如第 5 年）確診重度癌症，後面 15 年保費全免，且保單繼續有效。
+      </div>
+
+      <h3>表 B：機會成本對照（買這張終身險 vs. 定期險＋省下保費自己投資）</h3>
+      <p class="muted">假設同樣拿出每年預算，改買高槓桿定期癌症／重大傷病險，把省下來的差額投入穩健複利標的：</p>
+      <div class="table-hint">← 表格可左右滑動檢視 →</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>時間點</th>
+              <th class="num">買這張終身還本險<br /><span style="font-weight:400;font-size:0.8rem;">（沒生病可退回）</span></th>
+              <th class="num">省下保費自行投資<br /><span style="font-weight:400;font-size:0.8rem;">（複利滾存・隨時可用）</span></th>
+              <th class="num">兩者資產差距</th>
+            </tr>
+          </thead>
+          <tbody id="opportunity-tbody">
+            <!-- JS populated -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: 3 Benefit Blind Spots -->
+    <section id="blindspots">
+      <h2>3. 從精算角度看：這張保單的 3 大效益盲點</h2>
+      <div class="blindspot-grid">
+        <div class="blindspot-card">
+          <h3>盲點一：最容易生病的年紀，槓桿反而最低</h3>
+          <p>34 歲（第 5 年）罹癌槓桿高達 6.7～10 倍，但統計上 30～45 歲罹患重度癌症機率極低。台灣男性真正高發期是 <strong>55 歲以後</strong>（早已繳滿 60 萬），屆時若罹患最常見的肺癌或肝癌，領 100 萬扣掉自己繳的 60 萬，保險公司實際只多貼 <strong>40 萬（1.67 倍）</strong>，面對動輒 150～300 萬的自費標靶與免疫療法遠遠不夠。</p>
+        </div>
+        <div class="blindspot-card">
+          <h3>盲點二：「還本 1.06 倍」的通膨與鎖死代價</h3>
+          <p>29 歲離 95 歲還有 <strong>66 年</strong>。把五、六十萬卡在保單裡數十年只多給 6%，年化報酬趨近於 0%。以年通膨 2% 估算，50 年後的 63.6 萬實質購買力僅剩現在的 <strong>23 萬元左右</strong>；而且若繳到第 5～10 年因買房或現金流壓力想解約，通常會虧損大量本金。</p>
+        </div>
+        <div class="blindspot-card">
+          <h3>盲點三：預算排擠效應（單押一種病）</h3>
+          <p>對 29 歲男性來說，一年 3 萬元的預算幾乎足以買齊一整套「基本全險」（實支實付醫療險 ＋ 定期重大傷病 100 萬 ＋ 定期癌症一次金 100 萬 ＋ 意外險）。若把這筆預算全押在單一終身防癌險，反而可能讓其他住院手術、中風或意外風險出現缺口。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Pros & Cons + Who It Fits -->
+    <section id="pros-cons">
+      <h2>4. 客觀優缺點大對決＆適合族群檢核</h2>
+
+      <div class="split-grid">
+        <div class="card-pro">
+          <h3>值得一看的 5 大優勢</h3>
+          <ul class="styled-list">
+            <li><strong>理賠型態正確（一次給付）</strong>：確診直接拿一筆現金，可用於自費標靶藥、免疫療法或停工生活費，不必硬住院。</li>
+            <li><strong>解決老後保費痛點</strong>：29 歲開始繳，49 歲繳完，50～95 歲整整 45 年不用再繳錢，不怕定期險老了漲價或續保上限。</li>
+            <li><strong>鎖定男性高發癌症加碼</strong>：大腸直腸癌與攝護腺癌皆是台灣男性中老年高發癌症，重度最高領 1.5 倍。</li>
+            <li><strong>豁免包含「意外失能」</strong>：繳費期間遇首次重度癌症或 1～6 級意外失能，後續保費全免且保障續存。</li>
+            <li><strong>強迫存錢與心理安全感</strong>：適合不習慣自己投資、或很在意「保費有去有回」的人，至少留下一筆不會消失的資產。</li>
+          </ul>
+        </div>
+
+        <div class="card-con">
+          <h3>不能忽略的 5 大缺點</h3>
+          <ul class="styled-list">
+            <li><strong>保費貴、救命槓桿偏低</strong>：同時包了「終身＋還本」，生病當下能動用的額外理賠金遠低於同預算的定期險。</li>
+            <li><strong>漏掉台灣男性前幾大殺手加碼</strong>：發生率與花費極高的<strong>肺癌、肝癌、口腔癌、食道癌</strong>皆無加碼，只賠 1 倍。</li>
+            <li><strong>第 1 保單年度幾乎無槓桿</strong>：第一年內不管罹患輕度或重度癌症，都只退還「年繳保費 × 1.06 倍」。</li>
+            <li><strong>附加項目點綴居多</strong>：攝護腺手術只賠保額 2%（2 萬）、健檢外溢折 1%，對實際醫療支出幫助有限。</li>
+            <li><strong>資金彈性極低</strong>：中途解約會虧損本金，無法像投資帳戶一樣遇到中風、買房或緊急用錢時隨時動用。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>家庭討論檢核：符合幾項才值得考慮這張？</h3>
+      <p class="muted">（可點擊勾選，若符合不到 2 項，建議先把預算留給高保障定期險或投資）</p>
+      <ul class="checklist" id="fit-checklist">
+        <li>
+          <input type="checkbox" id="fit1" />
+          <label for="fit1"><strong>舊保單已經很完整</strong>：檢視現有保單後，實支實付、意外險、定期重大傷病／癌症額度都已足夠，現在純粹想補「50～95 歲老後底氣」。</label>
+        </li>
+        <li>
+          <input type="checkbox" id="fit2" />
+          <label for="fit2"><strong>家族有相關病史</strong>：家族中有大腸直腸癌、攝護腺癌等男性特定癌症病史，想特別針對這類癌症鎖定終身加碼。</label>
+        </li>
+        <li>
+          <input type="checkbox" id="fit3" />
+          <label for="fit3"><strong>需要強迫存錢機制</strong>：如果不買這張保單，每個月省下來的兩千多元大概率也會花掉，不會拿去定期定額投資。</label>
+        </li>
+        <li>
+          <input type="checkbox" id="fit4" />
+          <label for="fit4"><strong>現金流完全無壓力</strong>：月繳兩千多對目前與未來 20 年的生活、買房或投資計畫完全不造成排擠。</label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 5: Sales Pitches & 5 Questions -->
+    <section id="questions">
+      <h2>5. 業務員常見話術破解＆見面必問 5 題</h2>
+
+      <h3>業務員常見 4 大話術怎麼應對？</h3>
+
+      <div class="pitch-card">
+        <div class="pitch-quote">話術 1：「沒生病會退 1.06 倍，等於免費送你終身保障！」</div>
+        <div class="pitch-truth">背後真相：天下沒有免費保障，你是用五、六十萬本金幾十年的利息與通膨損失，去換低保額保障。</div>
+        <div class="pitch-reply"><strong>你可以這樣回：</strong>「把錢鎖住幾十年只多 6%，連通膨都追不上，這其實是用利息在買保險。我想先看把『還本』拿掉後，純保障型一年要多少錢？」</div>
+      </div>
+
+      <div class="pitch-card">
+        <div class="pitch-quote">話術 2：「現在 29 歲最便宜，繳滿 20 年保障終身，老了不用繳！」</div>
+        <div class="pitch-truth">背後真相：30～40 年後的 100 萬購買力大縮水，且把年輕時最該累積資產的現金流先卡死了。</div>
+        <div class="pitch-reply"><strong>你可以這樣回：</strong>「我現在 29 歲，萬一生病需要的是『夠大筆的現金』，不是 70 歲後的 100 萬。用同樣預算買定期重大傷病險，現在可以買到多少保額？」</div>
+      </div>
+
+      <div class="pitch-card">
+        <div class="pitch-quote">話術 3：「一個月才兩千多，少吃兩頓大餐就有了，沒什麼壓力！」</div>
+        <div class="pitch-truth">背後真相：把大金額拆小降低痛感（錨定效應），20 年總繳 50～60 萬其實是大承諾，中途反悔會虧本金。</div>
+        <div class="pitch-reply"><strong>你可以這樣回：</strong>「月繳看起來不多，但 20 年總繳要五、六十萬，對我來說是大預算。可以給我看這張保單第 5 年、第 10 年的解約金表嗎？」</div>
+      </div>
+
+      <div class="pitch-card">
+        <div class="pitch-quote">話術 4：「男性專屬，針對攝護腺、大腸癌加碼到 1.5 倍！」</div>
+        <div class="pitch-truth">背後真相：台灣男性高發的肺癌、肝癌、口腔癌都沒加碼，而且特定手術只賠保額 2%（2 萬）。</div>
+        <div class="pitch-reply"><strong>你可以這樣回：</strong>「我看簡章，肺癌跟肝癌沒有加碼，而且第 1 年確診只退保費 1.06 倍，感覺保障範圍比『重大傷病險』窄很多耶？」</div>
+      </div>
+
+      <h3>見面時直接拿這 5 題問業務員（可當場勾選確認）</h3>
+      <ul class="checklist" id="ask-checklist">
+        <li>
+          <input type="checkbox" id="q1" />
+          <label for="q1"><strong>問精確數字：</strong>「這份報價買到的『保額』是多少？年繳多少？20 年總繳多少？」（算看看保額 ÷ 總繳是否不到 2 倍）</label>
+        </li>
+        <li>
+          <input type="checkbox" id="q2" />
+          <label for="q2"><strong>問契約終止條件：</strong>「第 2 年後如果不幸領了『重度癌症保險金』，保單會直接終止，還是繼續有效？」（請對方翻正式條款確認）</label>
+        </li>
+        <li>
+          <input type="checkbox" id="q3" />
+          <label for="q3"><strong>問等待期與初期定義：</strong>「這張的『等待期』是幾天（通常 90 天）？可以給我看條款裡『初期／輕度癌症』的除外清單嗎？」</label>
+        </li>
+        <li>
+          <input type="checkbox" id="q4" />
+          <label for="q4"><strong>問高槓桿替代方案：</strong>「如果用一樣的預算，改買『定期癌症一次金』或『重大傷病險』，可以買到多少保額？」</label>
+        </li>
+        <li>
+          <input type="checkbox" id="q5" />
+          <label for="q5"><strong>問中途反悔代價：</strong>「如果繳了 5 年或 10 年後想停繳，選擇『解約』或『減額繳清』大概會損失多少？請給我解約金表。」</label>
+        </li>
+      </ul>
+
+      <div class="callout callout-success">
+        <strong>這次見面的最高原則：「只聽、只拿資料、現場不簽名」</strong><br />
+        請業務員把 <strong>1. 舊保單完整整理表</strong> 與 <strong>2. 這張新保單的完整建議書（含解約金表）</strong> 傳電子檔給你，回家先確認舊保單的保障缺口，再跟家人一起算清楚現金流做決定！
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>本報告係依據《豪愛守護 防癌終身健康保險 (C*A)》簡介內容與 29～30 歲男性常見保費區間整理，僅供家庭財務與保險評估討論使用。<br />實際費率、等待期、癌症分級定義與解約金數值，請以保險公司正式建議書與保單條款為準。</p>
+  </footer>
+
+  <script>
+    const fmtWan = (num) => {
+      const wan = num / 10000;
+      return (Number.isInteger(wan) ? wan.toFixed(0) : wan.toFixed(1)) + ' 萬';
+    };
+
+    const fmtSignedWan = (num) => {
+      const sign = num >= 0 ? '+' : '-';
+      return sign + fmtWan(Math.abs(num));
+    };
+
+    const fmtCurrency = (num) => {
+      return Math.round(num).toLocaleString('zh-TW') + ' 元';
+    };
+
+    function updateCalculations() {
+      const annual = Math.max(0, Number(document.getElementById('input-annual').value) || 0);
+      const coverage = Math.max(0, Number(document.getElementById('input-coverage').value) || 0);
+      const termCost = Math.max(0, Number(document.getElementById('input-term').value) || 0);
+      const rate = (Number(document.getElementById('input-rate').value) || 0) / 100;
+
+      const total20 = annual * 20;
+      const refund20 = total20 * 1.06;
+      const monthlyEst = Math.round(annual * 0.088); // Taiwan standard monthly factor ~0.088
+      const savedAnnual = Math.max(0, annual - termCost);
+
+      // Update KPI cards
+      document.getElementById('kpi-total').textContent = '約 ' + fmtWan(total20);
+      document.getElementById('kpi-annual').textContent =
+        `年繳 ${fmtCurrency(annual)}（月繳約 ${fmtCurrency(monthlyEst)}）`;
+      document.getElementById('kpi-heavy').textContent = fmtWan(coverage);
+      document.getElementById('kpi-special').textContent = fmtWan(coverage * 1.5);
+      document.getElementById('kpi-refund').textContent = fmtWan(refund20);
+
+      document.getElementById('calc-note').textContent =
+        `目前設定：20 年總繳 ${fmtWan(total20)}｜改買定期險每年省下約 ${fmtWan(savedAnnual)}（約 ${fmtCurrency(savedAnnual / 12)}/月）可投入複利`;
+
+      // Update Table A (Actuarial)
+      const milestones = [
+        { year: 5, age: 34, label: '第 5 年（34 歲）' },
+        { year: 10, age: 39, label: '第 10 年（39 歲）' },
+        { year: 15, age: 44, label: '第 15 年（44 歲）' },
+        { year: 20, age: 49, label: '第 20 年（49 歲）<br><span class="muted">含 50～95 歲</span>' }
+      ];
+
+      const tbodyA = document.getElementById('actuarial-tbody');
+      tbodyA.innerHTML = '';
+
+      milestones.forEach((m) => {
+        const paid = annual * m.year;
+        const mild = coverage * 0.1;
+        const heavy = Math.max(coverage, paid * 1.06);
+        const special = heavy + coverage * 0.5;
+        const refund = paid * 1.06;
+
+        const mildNet = mild - paid;
+        const heavyNet = heavy - paid;
+        const heavyRatio = paid > 0 ? (heavy / paid).toFixed(1) : '0.0';
+        const specialNet = special - paid;
+        const specialRatio = paid > 0 ? (special / paid).toFixed(1) : '0.0';
+        const refundNet = refund - paid;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${m.label}</strong></td>
+          <td class="num"><strong>${fmtWan(paid)}</strong></td>
+          <td class="num">
+            賠 <strong>${fmtWan(mild)}</strong><br />
+            <span class="tag ${mildNet >= 0 ? 'tag-pos' : 'tag-neg'}">淨額 ${fmtSignedWan(mildNet)}</span>
+          </td>
+          <td class="num">
+            賠 <strong>${fmtWan(heavy)}</strong><br />
+            <span class="tag ${heavyNet >= 0 ? 'tag-pos' : 'tag-neg'}">淨多拿 ${fmtSignedWan(heavyNet)}｜${heavyRatio} 倍</span>
+          </td>
+          <td class="num">
+            賠 <strong>${fmtWan(special)}</strong><br />
+            <span class="tag ${specialNet >= 0 ? 'tag-pos' : 'tag-neg'}">淨多拿 ${fmtSignedWan(specialNet)}｜${specialRatio} 倍</span>
+          </td>
+          <td class="num">
+            退 <strong>${fmtWan(refund)}</strong><br />
+            <span class="tag tag-warn">淨多 ${fmtSignedWan(refundNet)}</span>
+          </td>
+        `;
+        tbodyA.appendChild(tr);
+      });
+
+      // Update Table B (Opportunity Cost)
+      const fvAnnuity = (pmt, r, n) => {
+        if (r === 0) return pmt * n;
+        return pmt * ((Math.pow(1 + r, n) - 1) / r);
+      };
+
+      const oppRows = [
+        { label: '第 5 年（34 歲）', yearsInvested: 5, extraGrow: 0, paidYears: 5, note: '解約會虧本' },
+        { label: '第 10 年（39 歲）', yearsInvested: 10, extraGrow: 0, paidYears: 10, note: '' },
+        { label: '第 15 年（44 歲）', yearsInvested: 15, extraGrow: 0, paidYears: 15, note: '' },
+        { label: '第 20 年（49 歲）', yearsInvested: 20, extraGrow: 0, paidYears: 20, note: '' },
+        { label: '65 歲退休（不再投入）', yearsInvested: 20, extraGrow: 16, paidYears: 20, note: '保單得活到 95 歲才領' }
+      ];
+
+      const tbodyB = document.getElementById('opportunity-tbody');
+      tbodyB.innerHTML = '';
+
+      oppRows.forEach((row) => {
+        const policyVal = annual * row.paidYears * 1.06;
+        const baseFV = fvAnnuity(savedAnnual, rate, row.yearsInvested);
+        const investVal = baseFV * Math.pow(1 + rate, row.extraGrow);
+        const diff = investVal - policyVal;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${row.label}</strong></td>
+          <td class="num">
+            <strong>${fmtWan(policyVal)}</strong>
+            ${row.note ? `<br /><span class="muted">${row.note}</span>` : ''}
+          </td>
+          <td class="num">
+            <strong>約 ${fmtWan(investVal)}</strong>
+            <br /><span class="muted">隨時可變現運用</span>
+          </td>
+          <td class="num">
+            <span class="tag ${diff >= 0 ? 'tag-pos' : 'tag-warn'}">
+              ${diff >= 0 ? '投資多出 ' + fmtSignedWan(diff) : '差距 ' + fmtSignedWan(diff)}
+            </span>
+          </td>
+        `;
+        tbodyB.appendChild(tr);
+      });
+    }
+
+    // Bind calculator inputs
+    ['input-annual', 'input-coverage', 'input-term', 'input-rate'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateCalculations);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      document.getElementById('input-annual').value = 30000;
+      document.getElementById('input-coverage').value = 1000000;
+      document.getElementById('input-term').value = 5000;
+      document.getElementById('input-rate').value = 5;
+      updateCalculations();
+    });
+
+    // Checklist styling toggle
+    document.querySelectorAll('.checklist li').forEach((li) => {
+      const cb = li.querySelector('input[type="checkbox"]');
+      li.addEventListener('click', (e) => {
+        if (e.target !== cb && e.target.tagName !== 'LABEL') {
+          cb.checked = !cb.checked;
+        }
+        li.classList.toggle('checked', cb.checked);
+      });
+      cb.addEventListener('change', () => {
+        li.classList.toggle('checked', cb.checked);
+      });
+    });
+
+    // Initial render
+    updateCalculations();
+  </script>
+</body>
+</html>
