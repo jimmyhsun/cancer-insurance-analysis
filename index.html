@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《豪愛守護》防癌終身健康保險｜保單分析與家庭討論報告</title>
+  <title>29 歲男性保單總體檢 × 《豪愛守護》評估與補強建議</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -24,6 +24,9 @@
       --warning: #b45309;
       --warning-bg: #fffbeb;
       --warning-border: #fde68a;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
       --radius: 14px;
     }
@@ -49,14 +52,14 @@
 
     /* Header */
     .hero {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
       color: #ffffff;
-      padding: 2.2rem 1.25rem 2.5rem;
+      padding: 2rem 1.25rem 2.2rem;
       text-align: center;
     }
 
     .hero-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
@@ -64,111 +67,180 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
     }
 
     .hero-badge {
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: #ffffff;
-      font-size: 0.85rem;
-      padding: 0.25rem 0.75rem;
+      font-size: 0.82rem;
+      padding: 0.22rem 0.72rem;
       border-radius: 999px;
       font-weight: 500;
     }
 
     .hero h1 {
-      font-size: 1.75rem;
+      font-size: 1.68rem;
       line-height: 1.35;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
       font-weight: 700;
     }
 
     .hero p {
-      font-size: 1rem;
-      opacity: 0.94;
-      max-width: 720px;
+      font-size: 0.98rem;
+      opacity: 0.93;
+      max-width: 760px;
       margin: 0 auto;
     }
 
-    /* Sticky Navigation */
-    .sticky-nav {
+    /* Sticky Main Tab Switcher */
+    .sticky-tabs {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
     }
 
-    .nav-scroll {
-      max-width: 960px;
+    .tabs-inner {
+      max-width: 980px;
       margin: 0 auto;
+      padding: 0.65rem 0.9rem 0.55rem;
+    }
+
+    .tab-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border-radius: 11px;
+      padding: 0.62rem 0.6rem;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .tab-btn span.tab-sub {
+      font-size: 0.74rem;
+      font-weight: 500;
+      opacity: 0.82;
+      margin-top: 0.18rem;
+    }
+
+    .tab-btn:hover {
+      border-color: #93c5fd;
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+
+    .tab-btn.active span.tab-sub {
+      opacity: 0.92;
+    }
+
+    /* Sub-nav inside tabs */
+    .sub-nav {
       display: flex;
       overflow-x: auto;
       gap: 0.4rem;
-      padding: 0.65rem 1rem;
+      padding-top: 0.55rem;
+      margin-top: 0.5rem;
+      border-top: 1px solid #f1f5f9;
       scrollbar-width: none;
     }
 
-    .nav-scroll::-webkit-scrollbar {
+    .sub-nav::-webkit-scrollbar {
       display: none;
     }
 
-    .nav-link {
+    .sub-link {
       white-space: nowrap;
       text-decoration: none;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      padding: 0.4rem 0.85rem;
+      padding: 0.3rem 0.72rem;
       border-radius: 999px;
-      transition: all 0.2s ease;
       background: var(--surface-alt);
       border: 1px solid var(--border);
+      transition: all 0.15s ease;
     }
 
-    .nav-link:hover,
-    .nav-link:focus {
+    .sub-link:hover {
       color: var(--primary);
       background: var(--primary-light);
       border-color: #bfdbfe;
     }
 
-    /* Main Container */
+    /* Tab Panels */
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 1.5rem 1rem 3.5rem;
+      padding: 1.4rem 1rem 3.5rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     section {
       background: var(--surface);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 1.5rem 1.25rem;
-      margin-bottom: 1.5rem;
+      padding: 1.45rem 1.25rem;
+      margin-bottom: 1.45rem;
       border: 1px solid var(--border);
-      scroll-margin-top: 4.5rem;
+      scroll-margin-top: 7.5rem;
     }
 
     h2 {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       color: var(--primary-dark);
-      margin-bottom: 1rem;
-      padding-bottom: 0.6rem;
+      margin-bottom: 0.95rem;
+      padding-bottom: 0.55rem;
       border-bottom: 2px solid var(--primary-light);
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     h3 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--text);
-      margin: 1.25rem 0 0.65rem;
+      margin: 1.2rem 0 0.6rem;
     }
 
     p {
@@ -184,34 +256,107 @@
     /* Summary Cards */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 0.85rem;
-      margin: 1rem 0 1.25rem;
+      margin: 0.9rem 0 1.2rem;
     }
 
     .kpi-card {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1rem;
+      padding: 0.95rem 1rem;
+      border-top: 4px solid var(--primary);
     }
 
+    .kpi-card.good { border-top-color: var(--success); background: var(--success-bg); border-color: var(--success-border); }
+    .kpi-card.warn { border-top-color: var(--warning); background: var(--warning-bg); border-color: var(--warning-border); }
+    .kpi-card.danger { border-top-color: var(--danger); background: var(--danger-bg); border-color: var(--danger-border); }
+
     .kpi-label {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       margin-bottom: 0.25rem;
+      font-weight: 600;
     }
 
     .kpi-value {
       font-size: 1.25rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--primary-dark);
     }
 
+    .kpi-card.good .kpi-value { color: var(--success); }
+    .kpi-card.warn .kpi-value { color: var(--warning); }
+    .kpi-card.danger .kpi-value { color: var(--danger); }
+
     .kpi-sub {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--text-muted);
       margin-top: 0.25rem;
+      line-height: 1.45;
+    }
+
+    /* Benchmark Progress Bars */
+    .bench-list {
+      display: grid;
+      gap: 0.9rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .bench-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .bench-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .bench-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .bench-val {
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .bar-track {
+      position: relative;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.4rem 0;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .bar-fill.good { background: linear-gradient(90deg, #16a34a, #22c55e); }
+    .bar-fill.warn { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .bar-fill.danger { background: linear-gradient(90deg, #dc2626, #ef4444); }
+
+    .bench-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
 
     /* Callout Boxes */
@@ -220,32 +365,18 @@
       padding: 1rem 1.15rem;
       margin: 1rem 0;
       border-left: 4px solid;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
-    .callout-info {
-      background: var(--primary-light);
-      border-color: var(--primary);
-    }
-
-    .callout-warning {
-      background: var(--warning-bg);
-      border-color: var(--warning);
-    }
-
-    .callout-danger {
-      background: var(--danger-bg);
-      border-color: var(--danger);
-    }
-
-    .callout-success {
-      background: var(--success-bg);
-      border-color: var(--success);
-    }
+    .callout-info { background: var(--primary-light); border-color: var(--primary); }
+    .callout-warning { background: var(--warning-bg); border-color: var(--warning); }
+    .callout-danger { background: var(--danger-bg); border-color: var(--danger); }
+    .callout-success { background: var(--success-bg); border-color: var(--success); }
+    .callout-purple { background: var(--purple-bg); border-color: var(--purple); }
 
     .callout strong {
       display: inline-block;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.15rem;
     }
 
     /* Responsive Tables */
@@ -253,7 +384,7 @@
       display: none;
       font-size: 0.82rem;
       color: var(--text-muted);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
       text-align: right;
     }
 
@@ -263,18 +394,18 @@
       -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
       border-radius: 10px;
-      margin: 0.75rem 0 1.25rem;
+      margin: 0.7rem 0 1.2rem;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       min-width: 600px;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
     th, td {
-      padding: 0.78rem 0.85rem;
+      padding: 0.76rem 0.85rem;
       text-align: left;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
@@ -302,30 +433,17 @@
 
     .tag {
       display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.15rem 0.5rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
       border-radius: 6px;
-      margin-top: 0.25rem;
+      margin-top: 0.22rem;
     }
 
-    .tag-pos {
-      background: var(--success-bg);
-      color: var(--success);
-      border: 1px solid var(--success-border);
-    }
-
-    .tag-neg {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border: 1px solid var(--danger-border);
-    }
-
-    .tag-warn {
-      background: var(--warning-bg);
-      color: var(--warning);
-      border: 1px solid var(--warning-border);
-    }
+    .tag-pos { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .tag-neg { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .tag-warn { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-border); }
+    .tag-info { background: var(--primary-light); color: var(--primary); border: 1px solid #bfdbfe; }
 
     /* Interactive Calculator */
     .calc-box {
@@ -345,14 +463,14 @@
 
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 0.85rem;
       margin-top: 0.85rem;
     }
 
     .calc-field label {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--text-muted);
       margin-bottom: 0.3rem;
@@ -384,22 +502,31 @@
       gap: 0.5rem;
     }
 
+    .btn-reset, .btn-jump {
+      border: none;
+      border-radius: 8px;
+      padding: 0.48rem 0.95rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
     .btn-reset {
       background: #e2e8f0;
       color: #334155;
-      border: none;
-      border-radius: 8px;
-      padding: 0.45rem 0.9rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
     }
 
-    .btn-reset:hover {
-      background: #cbd5e1;
+    .btn-reset:hover { background: #cbd5e1; }
+
+    .btn-jump {
+      background: var(--primary);
+      color: #ffffff;
     }
 
-    /* Two-column cards for Pros/Cons */
+    .btn-jump:hover { background: var(--primary-dark); }
+
+    /* Two-column cards */
     .split-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -413,41 +540,25 @@
       border: 1px solid;
     }
 
-    .card-pro {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-    }
+    .card-pro { background: var(--success-bg); border-color: var(--success-border); }
+    .card-con { background: var(--danger-bg); border-color: var(--danger-border); }
 
-    .card-con {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-    }
-
-    .card-pro h3 {
-      color: var(--success);
-      margin-top: 0;
-    }
-
-    .card-con h3 {
-      color: var(--danger);
-      margin-top: 0;
-    }
+    .card-pro h3 { color: var(--success); margin-top: 0; }
+    .card-con h3 { color: var(--danger); margin-top: 0; }
 
     .styled-list {
       padding-left: 1.2rem;
-      margin-top: 0.5rem;
+      margin-top: 0.45rem;
     }
 
     .styled-list li {
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.62rem;
     }
 
-    .styled-list li:last-child {
-      margin-bottom: 0;
-    }
+    .styled-list li:last-child { margin-bottom: 0; }
 
-    /* Blind Spot Cards */
-    .blindspot-grid {
+    /* Blind Spot & Priority Cards */
+    .card-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1rem;
@@ -464,8 +575,104 @@
 
     .blindspot-card h3 {
       margin-top: 0;
-      font-size: 1.03rem;
+      font-size: 1.02rem;
       color: #92400e;
+    }
+
+    .priority-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.1rem 1.15rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .priority-card.p1 { border-left-color: var(--danger); }
+    .priority-card.p2 { border-left-color: var(--warning); }
+    .priority-card.p3 { border-left-color: var(--primary); }
+    .priority-card.p4 { border-left-color: var(--success); }
+
+    .priority-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .priority-title {
+      font-weight: 800;
+      font-size: 1.03rem;
+      color: var(--text);
+    }
+
+    /* Interactive Plan Builder */
+    .plan-builder {
+      background: var(--surface-alt);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.15rem;
+      margin: 1rem 0;
+    }
+
+    .plan-options {
+      display: grid;
+      gap: 0.65rem;
+      margin: 0.85rem 0 1rem;
+    }
+
+    .plan-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .plan-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .plan-opt input {
+      width: 1.18rem;
+      height: 1.18rem;
+      margin-top: 0.22rem;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .plan-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .plan-sum-label {
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    .plan-sum-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-top: 0.15rem;
+      color: #93c5fd;
+    }
+
+    .plan-sum-val.highlight {
+      color: #4ade80;
     }
 
     /* Pitch / Counter Cards */
@@ -485,7 +692,7 @@
     }
 
     .pitch-truth {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--danger);
       margin-bottom: 0.5rem;
     }
@@ -496,7 +703,7 @@
       border-left: 4px solid var(--success);
       border-radius: 8px;
       padding: 0.65rem 0.85rem;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
 
     /* Checklist */
@@ -519,9 +726,7 @@
       transition: background 0.15s ease;
     }
 
-    .checklist li:hover {
-      background: #f1f5f9;
-    }
+    .checklist li:hover { background: #f1f5f9; }
 
     .checklist input[type="checkbox"] {
       width: 1.15rem;
@@ -541,41 +746,31 @@
     footer {
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       padding: 1rem 1.25rem 2.5rem;
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
     /* Mobile Adjustments */
     @media (max-width: 768px) {
-      .hero {
-        padding: 1.75rem 1rem 2rem;
+      .hero { padding: 1.55rem 1rem 1.8rem; }
+      .hero h1 { font-size: 1.38rem; }
+      .tab-btn {
+        font-size: 0.84rem;
+        padding: 0.55rem 0.35rem;
       }
-
-      .hero h1 {
-        font-size: 1.45rem;
+      .tab-btn span.tab-sub {
+        font-size: 0.69rem;
       }
-
       section {
-        padding: 1.2rem 1rem;
+        padding: 1.15rem 0.95rem;
+        scroll-margin-top: 8.2rem;
       }
-
-      .split-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .table-hint {
-        display: block;
-      }
-
-      table {
-        font-size: 0.88rem;
-      }
-
-      th, td {
-        padding: 0.65rem 0.7rem;
-      }
+      .split-grid { grid-template-columns: 1fr; }
+      .table-hint { display: block; }
+      table { font-size: 0.87rem; }
+      th, td { padding: 0.65rem 0.68rem; }
     }
   </style>
 </head>
@@ -585,332 +780,896 @@
   <header class="hero">
     <div class="hero-inner">
       <div class="badge-row">
-        <span class="hero-badge">29 歲男性評估</span>
-        <span class="hero-badge">月繳約 2,500～2,640 元</span>
-        <span class="hero-badge">繳費 20 年・保障至 95 歲</span>
+        <span class="hero-badge">29 歲男性保單總體檢</span>
+        <span class="hero-badge">現有保單盤點（2026/11/29 報表）</span>
+        <span class="hero-badge">《豪愛守護》評估 × 補強建議</span>
       </div>
-      <h1>《豪愛守護》防癌終身健康保險 (C*A)<br />保單分析與家庭討論報告</h1>
-      <p>核心定位：這是一張<strong>「還本型（含壽險）＋ 終身一次給付型」</strong>的男性專屬癌症險。確診給一筆現金，沒生病或身故退還總繳保費 × 1.06 倍（扣除已領理賠）。</p>
+      <h1>現有保單健檢 × 《豪愛守護》分析<br />家庭討論決策報告</h1>
+      <p>點擊下方三個分頁按鈕，可自由切換檢視：<strong>① 目前已有的保障與缺口</strong>、<strong>② 業務員推薦的《豪愛守護》精算分析</strong>，以及 <strong>③ 怎麼花預算補強最划算</strong>。</p>
     </div>
   </header>
 
-  <!-- Sticky Nav -->
-  <nav class="sticky-nav" aria-label="章節導覽">
-    <div class="nav-scroll">
-      <a class="nav-link" href="#overview">1. 給付白話翻譯</a>
-      <a class="nav-link" href="#actuarial">2. 互動精算表</a>
-      <a class="nav-link" href="#blindspots">3. 三大效益盲點</a>
-      <a class="nav-link" href="#pros-cons">4. 優缺點與適合族群</a>
-      <a class="nav-link" href="#questions">5. 話術破解與必問 5 題</a>
+  <!-- Sticky Tab Switcher -->
+  <nav class="sticky-tabs" aria-label="主分頁切換">
+    <div class="tabs-inner">
+      <div class="tab-buttons" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-current">
+          1. 現有保單健檢
+          <span class="tab-sub">已有項目＆四大缺口</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-new">
+          2. 《豪愛守護》分析
+          <span class="tab-sub">精算表＆話術破解</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-plan">
+          3. 補強建議＆對決
+          <span class="tab-sub">重大傷病怎麼補最省</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Sub-Navigation -->
+      <div class="sub-nav" id="subnav-current">
+        <a class="sub-link" href="#cur-summary">體檢總覽</a>
+        <a class="sub-link" href="#cur-bench">平均水準對照</a>
+        <a class="sub-link" href="#cur-table">完整保障明細</a>
+        <a class="sub-link" href="#cur-gaps">優勢與 4 大缺口</a>
+      </div>
+
+      <div class="sub-nav" id="subnav-new" style="display:none;">
+        <a class="sub-link" href="#overview">給付白話翻譯</a>
+        <a class="sub-link" href="#actuarial">互動精算表</a>
+        <a class="sub-link" href="#blindspots">三大效益盲點</a>
+        <a class="sub-link" href="#pros-cons">優缺點＆檢核</a>
+        <a class="sub-link" href="#questions">話術破解＆必問 5 題</a>
+      </div>
+
+      <div class="sub-nav" id="subnav-plan" style="display:none;">
+        <a class="sub-link" href="#plan-vs">豪愛守護 vs. 精準補強</a>
+        <a class="sub-link" href="#plan-priority">4 大補強優先順序</a>
+        <a class="sub-link" href="#plan-builder">互動補強試算器</a>
+        <a class="sub-link" href="#plan-action">見面行動清單</a>
+      </div>
     </div>
   </nav>
 
   <main class="container">
 
-    <!-- Section 1: Overview & Coverage Translation -->
-    <section id="overview">
-      <h2>1. 給付內容白話翻譯（以保額 100 萬為例）</h2>
-      <p class="muted">這張保單不是傳統「住院一天賠多少」的療程型，而是確診癌症先給一筆現金。以下將 DM 條款換算成實際拿到手的金額：</p>
+    <!-- ========================================================= -->
+    <!-- TAB 1: 現有保單健檢                                        -->
+    <!-- ========================================================= -->
+    <div class="tab-panel active" id="tab-current" role="tabpanel">
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">預估年繳 / 20 年總繳</div>
-          <div class="kpi-value" id="kpi-total">約 60 萬元</div>
-          <div class="kpi-sub" id="kpi-annual">年繳約 30,000 元（月繳約 2,640 元）</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">一般重度癌症（含肺/肝/胃癌）</div>
-          <div class="kpi-value" id="kpi-heavy">100 萬元</div>
-          <div class="kpi-sub">第 2 保單年度起生效（限 1 次）</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">男性特定重度癌症（9 項）</div>
-          <div class="kpi-value" id="kpi-special">150 萬元</div>
-          <div class="kpi-sub">含大腸癌、攝護腺癌等（基本＋加碼 50%）</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">沒生病身故 / 95 歲滿期</div>
-          <div class="kpi-value" id="kpi-refund">63.6 萬元</div>
-          <div class="kpi-sub">總繳保費 × 1.06 倍（須扣除已領理賠）</div>
-        </div>
-      </div>
+      <section id="cur-summary">
+        <h2>📊 1. 現有保單體檢總覽（2026/11/29 報表）</h2>
+        <p class="muted">整體診斷：你的舊保單<strong>「失能扶助」與「癌症療程型（住院/化放療）」非常優秀</strong>，千萬不要亂解約！但真正面對現代自費醫療時，有兩個明顯大破口：<strong>① 重大傷病完全掛零（0 元）且癌症一次金僅 18 萬</strong>；<strong>② 醫療實支實付雜費偏低（8.4 萬）且門診手術實支為 0 元</strong>。</p>
 
-      <div class="callout callout-info">
-        <strong>先釐清兩個常見誤會：</strong><br />
-        1. <strong>肺癌、肝癌、胃癌都有賠！</strong> 台灣癌症險採概括認定，只要符合「癌症（重度）」定義（不屬於初期/輕度），上百種癌症皆領基本重度保額（1 倍）；DM 中間列的 9 項是「額外多賠 50% 的加碼名單」。<br />
-        2. <strong>沒活到 95 歲錢不會白繳！</strong> 若中途身故且沒把理賠領完，一樣會退還「總繳保費 × 1.06 倍（扣除已領金額）」給受益人。
-      </div>
-
-      <div class="table-hint">← 表格可左右滑動檢視 →</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>保單項目</th>
-              <th>實際能領多少（以保額 100 萬為例）</th>
-              <th>需要注意的隱藏條件</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>初期 / 輕度癌症</strong></td>
-              <td><strong>10 萬元</strong>（保額 × 10%）</td>
-              <td>限 1 次；<strong>第 1 保單年度內確診只退「年繳保費 × 1.06 倍」</strong>，不賠保額。</td>
-            </tr>
-            <tr>
-              <td><strong>一般重度癌症</strong><br /><span class="muted">肺癌、肝癌、胃癌等</span></td>
-              <td><strong>100 萬元</strong>（保額與「總繳保費 × 1.06」取大者）</td>
-              <td>限 1 次；同樣須 <strong>第 2 保單年度起</strong> 才按保額理賠，第 1 年只退保費 × 1.06 倍。</td>
-            </tr>
-            <tr>
-              <td><strong>男性特定重度癌症</strong><br /><span class="muted">限 9 項 ICD-10 項目</span></td>
-              <td><strong>額外再多領 50 萬元</strong>（合計最高 150 萬）</td>
-              <td>限 1 次，須第 2 保單年度起生效。涵蓋結腸/直腸/肛門、攝護腺、睪丸、陰莖、膀胱等惡性腫瘤。</td>
-            </tr>
-            <tr>
-              <td><strong>特定手術</strong></td>
-              <td><strong>2 萬元</strong>（保額 × 2%）</td>
-              <td>限 1 次；8 項全都是<strong>攝護腺 / 前列腺</strong>相關手術。</td>
-            </tr>
-            <tr>
-              <td><strong>特定傷病</strong></td>
-              <td><strong>10 萬元</strong>（保額 × 10%）</td>
-              <td>限 1 次；僅限「意外嚴重頭部創傷（滿 6 個月後確診）」或「意外嚴重第三度燒燙傷」。</td>
-            </tr>
-            <tr>
-              <td><strong>身故 / 祝壽保險金</strong></td>
-              <td><strong>總繳保費 × 1.06 倍</strong>（扣除上述已領金額）</td>
-              <td>若前面已領過 100 萬癌症金，身故金就會被扣完，不是額外多送一筆壽險。</td>
-            </tr>
-            <tr>
-              <td><strong>豁免保費</strong></td>
-              <td>後續保費免繳，保障繼續有效</td>
-              <td>須符合「首次重度癌症」或「1～6 級意外失能」之一。</td>
-            </tr>
-            <tr>
-              <td><strong>外溢折扣</strong></td>
-              <td>次年續期保費 <strong>折 1%（打 99 折）</strong></td>
-              <td>須於指定期間完成健康檢查並提供報告。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Section 2: Interactive Actuarial Table -->
-    <section id="actuarial">
-      <h2>2. 各年期精算表與機會成本試算</h2>
-      <p class="muted">拿到業務員的實際報價後，可以直接修改下方數字，底下的「各年期理賠精算表」與「投資機會成本表」會即時重算：</p>
-
-      <div class="calc-box">
-        <div class="calc-title">互動試算參數（預設為 29～30 歲男性常見試算值）</div>
-        <div class="calc-grid">
-          <div class="calc-field">
-            <label for="input-annual">年繳保費（元）</label>
-            <input type="number" id="input-annual" value="30000" step="1000" min="5000" />
+        <div class="kpi-grid">
+          <div class="kpi-card good">
+            <div class="kpi-label">★ 最珍貴資產：失能扶助</div>
+            <div class="kpi-value">約 28,333 元/月</div>
+            <div class="kpi-sub">1 級失能月領 2 萬＋年領 10 萬<br />失能一次金 7.5 萬～135 萬（市面近絕版）</div>
           </div>
-          <div class="calc-field">
-            <label for="input-coverage">投保保額（元）</label>
-            <input type="number" id="input-coverage" value="1000000" step="100000" min="100000" />
+          <div class="kpi-card good">
+            <div class="kpi-label">癌症「住院/療程」日額</div>
+            <div class="kpi-value">7,200 元/日</div>
+            <div class="kpi-sub">出院療養 3,600/日、化療 4,800/日<br />放療 3,000/日、癌症手術 9 萬/次</div>
           </div>
-          <div class="calc-field">
-            <label for="input-term">對照組：定期險年費（元）</label>
-            <input type="number" id="input-term" value="5000" step="500" min="0" />
+          <div class="kpi-card danger">
+            <div class="kpi-label">⚠ 重大傷病 / 重大疾病</div>
+            <div class="kpi-value">0 元（完全缺口）</div>
+            <div class="kpi-sub">中風、洗腎、免疫疾病、罕病等<br />300 多項重大傷病目前無一次金</div>
           </div>
-          <div class="calc-field">
-            <label for="input-rate">省下保費投資年化報酬率（%）</label>
-            <input type="number" id="input-rate" value="5" step="0.5" min="1" max="15" />
+          <div class="kpi-card danger">
+            <div class="kpi-label">⚠ 罹癌一次金（現金救命錢）</div>
+            <div class="kpi-value">僅 18 萬元</div>
+            <div class="kpi-sub">重度 / 初期均為 18 萬；標靶治療、<br />癌症住院/門診實支均為 0 元</div>
+          </div>
+          <div class="kpi-card warn">
+            <div class="kpi-label">⚠ 醫療實支實付（雜費）</div>
+            <div class="kpi-value">84,252 元</div>
+            <div class="kpi-sub">每日病房 1,700 元（偏低）<br /><strong>實支門診手術 0 元</strong>（僅定額給付）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">壽險 / 意外身故底子</div>
+            <div class="kpi-value">113.5 萬 / 122.7 萬</div>
+            <div class="kpi-sub">意外失能 6.1 萬～110.5 萬<br />意外醫療實支 3 萬元（略緊）</div>
           </div>
         </div>
-        <div class="calc-actions">
-          <span class="muted" id="calc-note">目前設定：20 年總繳 60.0 萬｜每月省下約 2,083 元（年省 2.5 萬）可投入複利</span>
-          <button type="button" class="btn-reset" id="btn-reset">恢復預設值</button>
+
+        <div class="callout callout-warning">
+          <strong>特別提醒（核對報表範圍）：</strong><br />
+          這份報表底部註明「<strong>以下數值僅含由業務員本人服務之保單</strong>」。如果小時候父母還有幫你在<strong>其他保險公司</strong>投保，不會出現在這份表上！建議先下載「<strong>壽險公會保險存摺 App</strong>」一次查齊名下所有保單，確認沒有重複保障後再加保。
         </div>
-      </div>
+      </section>
 
-      <h3>表 A：繳費第 5 / 10 / 15 / 20 年「已繳保費 vs. 疾病理賠」</h3>
-      <p class="muted"><strong>淨多拿 ＝ 理賠金額 − 累計已繳保費</strong>（也就是扣掉自己繳的錢後，保險公司真正額外貼補你的救命錢）。</p>
-      <div class="table-hint">← 表格可左右滑動檢視 →</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>繳費滿幾年<br /><span style="font-weight:400;font-size:0.8rem;">（當時年齡）</span></th>
-              <th class="num">累計已繳保費</th>
-              <th class="num">初期 / 輕度癌症<br /><span style="font-weight:400;font-size:0.8rem;">（原位癌、第一期）</span></th>
-              <th class="num">一般重度癌症<br /><span style="font-weight:400;font-size:0.8rem;">（肺/肝/胃癌等）</span></th>
-              <th class="num">男性特定重度癌<br /><span style="font-weight:400;font-size:0.8rem;">（大腸/攝護腺等）</span></th>
-              <th class="num">沒生病身故 / 95歲<br /><span style="font-weight:400;font-size:0.8rem;">（總繳 × 1.06）</span></th>
-            </tr>
-          </thead>
-          <tbody id="actuarial-tbody">
-            <!-- JS populated -->
-          </tbody>
-        </table>
-      </div>
+      <section id="cur-bench">
+        <h2>📈 2. 我的保障 vs. 保戶平均／優質水準對照</h2>
+        <p class="muted">直接對照報表內建的保戶大數據，一眼看出哪些項目已經超標、哪些嚴重落後：</p>
 
-      <div class="callout callout-warning">
-        <strong>其他常見狀況理賠：</strong><br />
-        • <strong>非癌症重大疾病</strong>（中風、心肌梗塞、洗腎、失智等）：<strong>0 元（完全不賠）</strong>。<br />
-        • <strong>豁免保費紅利</strong>：若在繳費期間（例如第 5 年）確診重度癌症，後面 15 年保費全免，且保單繼續有效。
-      </div>
+        <div class="bench-list">
+          <div class="bench-item">
+            <div class="bench-head">
+              <span class="bench-name">失能扶助月給付（1 級）</span>
+              <span class="bench-val" style="color:var(--success);">約 28,333 元/月（優於平均 2 倍！）</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill good" style="width: 65%;"></div></div>
+            <div class="bench-meta">
+              <span>保戶平均：14,226 元/月</span>
+              <span>保戶優質：43,820 元/月</span>
+            </div>
+          </div>
 
-      <h3>表 B：機會成本對照（買這張終身險 vs. 定期險＋省下保費自己投資）</h3>
-      <p class="muted">假設同樣拿出每年預算，改買高槓桿定期癌症／重大傷病險，把省下來的差額投入穩健複利標的：</p>
-      <div class="table-hint">← 表格可左右滑動檢視 →</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>時間點</th>
-              <th class="num">買這張終身還本險<br /><span style="font-weight:400;font-size:0.8rem;">（沒生病可退回）</span></th>
-              <th class="num">省下保費自行投資<br /><span style="font-weight:400;font-size:0.8rem;">（複利滾存・隨時可用）</span></th>
-              <th class="num">兩者資產差距</th>
-            </tr>
-          </thead>
-          <tbody id="opportunity-tbody">
-            <!-- JS populated -->
-          </tbody>
-        </table>
-      </div>
-    </section>
+          <div class="bench-item">
+            <div class="bench-head">
+              <span class="bench-name">癌症住院醫療（每日）</span>
+              <span class="bench-val" style="color:var(--success);">7,200 元/日（接近優質水準）</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill good" style="width: 83%;"></div></div>
+            <div class="bench-meta">
+              <span>保戶平均：4,306 元/日</span>
+              <span>保戶優質：8,631 元/日</span>
+            </div>
+          </div>
 
-    <!-- Section 3: 3 Benefit Blind Spots -->
-    <section id="blindspots">
-      <h2>3. 從精算角度看：這張保單的 3 大效益盲點</h2>
-      <div class="blindspot-grid">
-        <div class="blindspot-card">
-          <h3>盲點一：最容易生病的年紀，槓桿反而最低</h3>
-          <p>34 歲（第 5 年）罹癌槓桿高達 6.7～10 倍，但統計上 30～45 歲罹患重度癌症機率極低。台灣男性真正高發期是 <strong>55 歲以後</strong>（早已繳滿 60 萬），屆時若罹患最常見的肺癌或肝癌，領 100 萬扣掉自己繳的 60 萬，保險公司實際只多貼 <strong>40 萬（1.67 倍）</strong>，面對動輒 150～300 萬的自費標靶與免疫療法遠遠不夠。</p>
+          <div class="bench-item">
+            <div class="bench-head">
+              <span class="bench-name">意外身故與完全失能（不含壽險）</span>
+              <span class="bench-val" style="color:var(--warning);">1,227,272 元（略低於平均）</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill warn" style="width: 34%;"></div></div>
+            <div class="bench-meta">
+              <span>保戶平均：1,471,737 元</span>
+              <span>保戶優質：3,639,061 元</span>
+            </div>
+          </div>
+
+          <div class="bench-item">
+            <div class="bench-head">
+              <span class="bench-name">住院醫療限額（實支實付雜費）</span>
+              <span class="bench-val" style="color:var(--warning);">84,252 元（低於平均，現代自費偏緊）</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill warn" style="width: 38%;"></div></div>
+            <div class="bench-meta">
+              <span>保戶平均：114,177 元</span>
+              <span>保戶優質：223,753 元</span>
+            </div>
+          </div>
+
+          <div class="bench-item">
+            <div class="bench-head">
+              <span class="bench-name">重大傷病 / 重大疾病（一次金）</span>
+              <span class="bench-val" style="color:var(--danger);">0 元（完全空白，最優先補強！）</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill danger" style="width: 3%;"></div></div>
+            <div class="bench-meta">
+              <span>保戶平均：463,591 元</span>
+              <span>保戶優質：1,228,362 元</span>
+            </div>
+          </div>
+
+          <div class="bench-item">
+            <div class="bench-head">
+              <span class="bench-name">癌症住院實支 / 門診實支 / 標靶治療</span>
+              <span class="bench-val" style="color:var(--danger);">0 元（僅有 18 萬確診一次金）</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill danger" style="width: 3%;"></div></div>
+            <div class="bench-meta">
+              <span>保戶平均：246,270 元/次</span>
+              <span>保戶優質：358,937 元/次</span>
+            </div>
+          </div>
         </div>
-        <div class="blindspot-card">
-          <h3>盲點二：「還本 1.06 倍」的通膨與鎖死代價</h3>
-          <p>29 歲離 95 歲還有 <strong>66 年</strong>。把五、六十萬卡在保單裡數十年只多給 6%，年化報酬趨近於 0%。以年通膨 2% 估算，50 年後的 63.6 萬實質購買力僅剩現在的 <strong>23 萬元左右</strong>；而且若繳到第 5～10 年因買房或現金流壓力想解約，通常會虧損大量本金。</p>
-        </div>
-        <div class="blindspot-card">
-          <h3>盲點三：預算排擠效應（單押一種病）</h3>
-          <p>對 29 歲男性來說，一年 3 萬元的預算幾乎足以買齊一整套「基本全險」（實支實付醫療險 ＋ 定期重大傷病 100 萬 ＋ 定期癌症一次金 100 萬 ＋ 意外險）。若把這筆預算全押在單一終身防癌險，反而可能讓其他住院手術、中風或意外風險出現缺口。</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Section 4: Pros & Cons + Who It Fits -->
-    <section id="pros-cons">
-      <h2>4. 客觀優缺點大對決＆適合族群檢核</h2>
+      <section id="cur-table">
+        <h2>📋 3. 現有保單完整保障明細表</h2>
+        <div class="table-hint">← 表格可左右滑動檢視 →</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>保障類別</th>
+                <th>詳細項目</th>
+                <th class="num">目前額度</th>
+                <th>健檢評估</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>壽險保障</strong></td>
+                <td>當年度壽險身故保障</td>
+                <td class="num"><strong>1,135,240 元</strong></td>
+                <td><span class="tag tag-info">基本足夠</span> 若目前無房貸或撫養重擔，113 萬夠處理身後事。</td>
+              </tr>
+              <tr>
+                <td rowspan="4"><strong>意外保障</strong></td>
+                <td>意外身故或完全失能（不含壽險）</td>
+                <td class="num"><strong>1,227,272 元</strong></td>
+                <td><span class="tag tag-info">尚可</span> 加上壽險合計約 236 萬。</td>
+              </tr>
+              <tr>
+                <td>意外失能（2～11 級依比例）</td>
+                <td class="num"><strong>61,364 ～ 1,104,545 元</strong></td>
+                <td><span class="tag tag-info">尚可</span> 與失能險可互補。</td>
+              </tr>
+              <tr>
+                <td>意外醫療限額（實支實付）</td>
+                <td class="num"><strong>30,000 元</strong></td>
+                <td><span class="tag tag-warn">偏緊</span> 若骨折自費鋼板常需 6～12 萬，建議補至 5～10 萬。</td>
+              </tr>
+              <tr>
+                <td>意外住院（日額）</td>
+                <td class="num">0 元</td>
+                <td><span class="tag tag-warn">無</span> 靠醫療實支病房費支撐。</td>
+              </tr>
+              <tr>
+                <td rowspan="3"><strong>定額給付醫療</strong></td>
+                <td>住院日額 / 看護 / 出院療養</td>
+                <td class="num">0 元</td>
+                <td><span class="tag tag-info">非必須</span> 現代醫療首重實支實付，日額非重點。</td>
+              </tr>
+              <tr>
+                <td>住院手術 / 門診手術（定額）</td>
+                <td class="num"><strong>3,750 ～ 150,000 元</strong></td>
+                <td><span class="tag tag-pos">不錯</span> 按手術倍數表理賠，但無法隨昂貴自費醫材實報實銷。</td>
+              </tr>
+              <tr>
+                <td>住院手術看護</td>
+                <td class="num"><strong>1,875 ～ 75,000 元</strong></td>
+                <td><span class="tag tag-pos">不錯</span> 手術附帶療養補貼。</td>
+              </tr>
+              <tr>
+                <td rowspan="4"><strong>實支實付醫療</strong></td>
+                <td>每日病房費用限額（30 日內）</td>
+                <td class="num"><strong>1,700 元</strong></td>
+                <td><span class="tag tag-warn">偏低</span> 雙人房常需 2,500～3,500 元，易有差額自付。</td>
+              </tr>
+              <tr>
+                <td>住院醫療限額 / 雜費</td>
+                <td class="num"><strong>84,252 元</strong></td>
+                <td><span class="tag tag-warn">偏低</span> 低於平均（11.4 萬），達文西或人工醫材易爆表。</td>
+              </tr>
+              <tr>
+                <td>住院手術（實支）</td>
+                <td class="num"><strong>396 ～ 158,400 元</strong></td>
+                <td><span class="tag tag-info">尚可</span> 依手術比例表限額理賠。</td>
+              </tr>
+              <tr>
+                <td>門診手術（實支）</td>
+                <td class="num"><strong>0 元</strong></td>
+                <td><span class="tag tag-neg">明顯缺口</span> 現代微創門診手術自費醫材無法實報實銷。</td>
+              </tr>
+              <tr>
+                <td rowspan="5"><strong>癌症醫療</strong></td>
+                <td>罹患癌症一次金（重度 / 初期）</td>
+                <td class="num"><strong>180,000 元</strong></td>
+                <td><span class="tag tag-neg">嚴重不足</span> 面對自費標靶藥（年花 100～200 萬）遠遠不夠。</td>
+              </tr>
+              <tr>
+                <td>癌症住院 / 出院療養（每日）</td>
+                <td class="num"><strong>7,200 / 3,600 元</strong></td>
+                <td><span class="tag tag-pos">極優</span> 住院一天合計最高 10,800 元，傳統住院無壓力。</td>
+              </tr>
+              <tr>
+                <td>化療（每日）/ 放療（每日）/ 門診（每次）</td>
+                <td class="num"><strong>4,800 / 3,000 / 3,000 元</strong></td>
+                <td><span class="tag tag-pos">極優</span> 傳統化放療補助非常扎實。</td>
+              </tr>
+              <tr>
+                <td>癌症住院手術（每次）/ 癌症身故</td>
+                <td class="num"><strong>90,000 / 600,000 元</strong></td>
+                <td><span class="tag tag-pos">不錯</span> 傳統癌症手術與身故皆有涵蓋。</td>
+              </tr>
+              <tr>
+                <td>癌症住院實支 / 門診實支 / 標靶治療</td>
+                <td class="num"><strong>0 元</strong></td>
+                <td><span class="tag tag-neg">缺口</span> 不住院吃自費標靶藥時，舊癌症險幾乎派不上用場。</td>
+              </tr>
+              <tr>
+                <td><strong>重大傷病 / 重大疾病</strong></td>
+                <td>健保重大傷病（300+項）/ 重大疾病</td>
+                <td class="num"><strong>0 元</strong></td>
+                <td><span class="tag tag-neg">最急迫缺口</span> 涵蓋癌症與非癌大病，強烈建議第一優先補上。</td>
+              </tr>
+              <tr>
+                <td rowspan="3"><strong>失能 / 特傷 / 長照</strong></td>
+                <td>失能一次金（1～11 級）</td>
+                <td class="num"><strong>75,000 ～ 1,350,000 元</strong></td>
+                <td><span class="tag tag-pos">非常珍貴</span> 現今市場已難買到同等條件，務必保留！</td>
+              </tr>
+              <tr>
+                <td>失能生活扶助（月領 / 年領）</td>
+                <td class="num"><strong>最高 2 萬/月 ＋ 10 萬/年</strong></td>
+                <td><span class="tag tag-pos">非常珍貴</span> 1 級失能折合每月約 28,333 元，已可替代長照。</td>
+              </tr>
+              <tr>
+                <td>特定傷病 / 長期照顧（長照險）</td>
+                <td class="num">0 元</td>
+                <td><span class="tag tag-info">暫不急補</span> 已有優質失能險頂著，29 歲免急著買貴長照險。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      <div class="split-grid">
-        <div class="card-pro">
-          <h3>值得一看的 5 大優勢</h3>
-          <ul class="styled-list">
-            <li><strong>理賠型態正確（一次給付）</strong>：確診直接拿一筆現金，可用於自費標靶藥、免疫療法或停工生活費，不必硬住院。</li>
-            <li><strong>解決老後保費痛點</strong>：29 歲開始繳，49 歲繳完，50～95 歲整整 45 年不用再繳錢，不怕定期險老了漲價或續保上限。</li>
-            <li><strong>鎖定男性高發癌症加碼</strong>：大腸直腸癌與攝護腺癌皆是台灣男性中老年高發癌症，重度最高領 1.5 倍。</li>
-            <li><strong>豁免包含「意外失能」</strong>：繳費期間遇首次重度癌症或 1～6 級意外失能，後續保費全免且保障續存。</li>
-            <li><strong>強迫存錢與心理安全感</strong>：適合不習慣自己投資、或很在意「保費有去有回」的人，至少留下一筆不會消失的資產。</li>
+      <section id="cur-gaps">
+        <h2>🔍 4. 綜合診斷：該保留的優勢 vs. 真正該補的 4 大缺口</h2>
+        <div class="split-grid">
+          <div class="card-pro">
+            <h3>絕對要好好保留的 2 大優勢</h3>
+            <ul class="styled-list">
+              <li><strong>絕版神單等級的「失能扶助險」</strong>：失能險的理賠門檻比長照險寬鬆且明確，你目前有最高月領約 2.83 萬的扶助金＋最高 135 萬一次金，是現在花大錢也很難買回來的保障，<strong>千萬不要被業務員洗單解約</strong>。</li>
+              <li><strong>厚實的「癌症療程型」防護網</strong>：癌症住院每日 7,200 元、化療 4,800 元、手術 9 萬，代表「住院開刀與傳統治療」已經被照顧得很好，不需要再買任何療程型癌症險。</li>
+            </ul>
+          </div>
+
+          <div class="card-con">
+            <h3>真正該花預算補強的 4 大缺口</h3>
+            <ul class="styled-list">
+              <li><strong>缺口 1（最急）：重大傷病 0 元</strong>：中風、洗腎、重大創傷、紅斑性狼瘡等 300 多項重大傷病完全沒保障。</li>
+              <li><strong>缺口 2（極急）：癌症一次金僅 18 萬</strong>：現代癌症最花錢的是「不住院的自費標靶藥／免疫療法」，一次金至少應拉到 150～300 萬。</li>
+              <li><strong>缺口 3（重要）：醫療實支雜費僅 8.4 萬＋門診手術實支 0 元</strong>：住院雜費低於平均，且微創門診手術自費醫材無實支給付。</li>
+              <li><strong>缺口 4（順手補）：意外醫療實支僅 3 萬</strong>：自費骨折鋼板容易超過 3 萬，花幾百元就能補齊。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-purple" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.8rem;">
+          <div>
+            <strong>為什麼業務員要推《豪愛守護》給你？</strong><br />
+            因為他看準你「癌症一次金只有 18 萬」，想用年繳 3 萬的終身還本癌症險來補！但把 3 萬全押在《豪愛守護》，<strong>你的重大傷病跟醫療實支缺口依然是 0</strong>！
+          </div>
+          <button type="button" class="btn-jump" onclick="switchTab('tab-plan')">看更好的補強配置 →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: 《豪愛守護》新保單分析（完整保留原本內容）           -->
+    <!-- ========================================================= -->
+    <div class="tab-panel" id="tab-new" role="tabpanel">
+
+      <section id="overview">
+        <h2>🛡️ 1. 《豪愛守護》給付內容白話翻譯（以保額 100 萬為例）</h2>
+        <p class="muted">核心定位：這是一張<strong>「還本型（含壽險）＋ 終身一次給付型」</strong>的男性專屬癌症險。確診先給一筆現金，沒生病或身故退還總繳保費 × 1.06 倍（扣除已領理賠）。</p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">預估年繳 / 20 年總繳</div>
+            <div class="kpi-value" id="kpi-total">約 60 萬元</div>
+            <div class="kpi-sub" id="kpi-annual">年繳約 30,000 元（月繳約 2,640 元）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">一般重度癌症（含肺/肝/胃癌）</div>
+            <div class="kpi-value" id="kpi-heavy">100 萬元</div>
+            <div class="kpi-sub">第 2 保單年度起生效（限 1 次）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">男性特定重度癌症（9 項）</div>
+            <div class="kpi-value" id="kpi-special">150 萬元</div>
+            <div class="kpi-sub">含大腸癌、攝護腺癌等（基本＋加碼 50%）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">沒生病身故 / 95 歲滿期</div>
+            <div class="kpi-value" id="kpi-refund">63.6 萬元</div>
+            <div class="kpi-sub">總繳保費 × 1.06 倍（須扣除已領理賠）</div>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <strong>先釐清兩個常見誤會：</strong><br />
+          1. <strong>肺癌、肝癌、胃癌都有賠！</strong> 台灣癌症險採概括認定，只要符合「癌症（重度）」定義（不屬於初期/輕度），上百種癌症皆領基本重度保額（1 倍）；DM 中間列的 9 項是「額外多賠 50% 的加碼名單」。<br />
+          2. <strong>沒活到 95 歲錢不會白繳！</strong> 若中途身故且沒把理賠領完，一樣會退還「總繳保費 × 1.06 倍（扣除已領金額）」給受益人。
+        </div>
+
+        <div class="table-hint">← 表格可左右滑動檢視 →</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>保單項目</th>
+                <th>實際能領多少（以保額 100 萬為例）</th>
+                <th>需要注意的隱藏條件</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>初期 / 輕度癌症</strong></td>
+                <td><strong>10 萬元</strong>（保額 × 10%）</td>
+                <td>限 1 次；<strong>第 1 保單年度內確診只退「年繳保費 × 1.06 倍」</strong>，不賠保額。</td>
+              </tr>
+              <tr>
+                <td><strong>一般重度癌症</strong><br /><span class="muted">肺癌、肝癌、胃癌等</span></td>
+                <td><strong>100 萬元</strong>（保額與「總繳保費 × 1.06」取大者）</td>
+                <td>限 1 次；同樣須 <strong>第 2 保單年度起</strong> 才按保額理賠，第 1 年只退保費 × 1.06 倍。</td>
+              </tr>
+              <tr>
+                <td><strong>男性特定重度癌症</strong><br /><span class="muted">限 9 項 ICD-10 項目</span></td>
+                <td><strong>額外再多領 50 萬元</strong>（合計最高 150 萬）</td>
+                <td>限 1 次，須第 2 保單年度起生效。涵蓋結腸/直腸/肛門、攝護腺、睪丸、陰莖、膀胱等惡性腫瘤。</td>
+              </tr>
+              <tr>
+                <td><strong>特定手術</strong></td>
+                <td><strong>2 萬元</strong>（保額 × 2%）</td>
+                <td>限 1 次；8 項全都是<strong>攝護腺 / 前列腺</strong>相關手術。</td>
+              </tr>
+              <tr>
+                <td><strong>特定傷病</strong></td>
+                <td><strong>10 萬元</strong>（保額 × 10%）</td>
+                <td>限 1 次；僅限「意外嚴重頭部創傷（滿 6 個月後確診）」或「意外嚴重第三度燒燙傷」。</td>
+              </tr>
+              <tr>
+                <td><strong>身故 / 祝壽保險金</strong></td>
+                <td><strong>總繳保費 × 1.06 倍</strong>（扣除上述已領金額）</td>
+                <td>若前面已領過 100 萬癌症金，身故金就會被扣完，不是額外多送一筆壽險。</td>
+              </tr>
+              <tr>
+                <td><strong>豁免保費</strong></td>
+                <td>後續保費免繳，保障繼續有效</td>
+                <td>須符合「首次重度癌症」或「1～6 級意外失能」之一。</td>
+              </tr>
+              <tr>
+                <td><strong>外溢折扣</strong></td>
+                <td>次年續期保費 <strong>折 1%（打 99 折）</strong></td>
+                <td>須於指定期間完成健康檢查並提供報告。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="actuarial">
+        <h2>🧮 2. 各年期精算表與機會成本試算</h2>
+        <p class="muted">拿到業務員的實際報價後，可以直接修改下方數字，底下的「各年期理賠精算表」與「投資機會成本表」會即時重算：</p>
+
+        <div class="calc-box">
+          <div class="calc-title">互動試算參數（預設為 29～30 歲男性常見試算值）</div>
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="input-annual">年繳保費（元）</label>
+              <input type="number" id="input-annual" value="30000" step="1000" min="5000" />
+            </div>
+            <div class="calc-field">
+              <label for="input-coverage">投保保額（元）</label>
+              <input type="number" id="input-coverage" value="1000000" step="100000" min="100000" />
+            </div>
+            <div class="calc-field">
+              <label for="input-term">對照組：定期險年費（元）</label>
+              <input type="number" id="input-term" value="5000" step="500" min="0" />
+            </div>
+            <div class="calc-field">
+              <label for="input-rate">省下保費投資年化報酬率（%）</label>
+              <input type="number" id="input-rate" value="5" step="0.5" min="1" max="15" />
+            </div>
+          </div>
+          <div class="calc-actions">
+            <span class="muted" id="calc-note">目前設定：20 年總繳 60.0 萬｜每月省下約 2,083 元（年省 2.5 萬）可投入複利</span>
+            <button type="button" class="btn-reset" id="btn-reset">恢復預設值</button>
+          </div>
+        </div>
+
+        <h3>表 A：繳費第 5 / 10 / 15 / 20 年「已繳保費 vs. 疾病理賠」</h3>
+        <p class="muted"><strong>淨多拿 ＝ 理賠金額 − 累計已繳保費</strong>（也就是扣掉自己繳的錢後，保險公司真正額外貼補你的救命錢）。</p>
+        <div class="table-hint">← 表格可左右滑動檢視 →</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>繳費滿幾年<br /><span style="font-weight:400;font-size:0.8rem;">（當時年齡）</span></th>
+                <th class="num">累計已繳保費</th>
+                <th class="num">初期 / 輕度癌症<br /><span style="font-weight:400;font-size:0.8rem;">（原位癌、第一期）</span></th>
+                <th class="num">一般重度癌症<br /><span style="font-weight:400;font-size:0.8rem;">（肺/肝/胃癌等）</span></th>
+                <th class="num">男性特定重度癌<br /><span style="font-weight:400;font-size:0.8rem;">（大腸/攝護腺等）</span></th>
+                <th class="num">沒生病身故 / 95歲<br /><span style="font-weight:400;font-size:0.8rem;">（總繳 × 1.06）</span></th>
+              </tr>
+            </thead>
+            <tbody id="actuarial-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warning">
+          <strong>其他常見狀況理賠：</strong><br />
+          • <strong>非癌症重大疾病</strong>（中風、心肌梗塞、洗腎、失智等）：<strong>0 元（完全不賠）</strong>。<br />
+          • <strong>豁免保費紅利</strong>：若在繳費期間（例如第 5 年）確診重度癌症，後面 15 年保費全免，且保單繼續有效。
+        </div>
+
+        <h3>表 B：機會成本對照（買這張終身險 vs. 定期險＋省下保費自己投資）</h3>
+        <p class="muted">假設同樣拿出每年預算，改買高槓桿定期癌症／重大傷病險，把省下來的差額投入穩健複利標的：</p>
+        <div class="table-hint">← 表格可左右滑動檢視 →</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>時間點</th>
+                <th class="num">買這張終身還本險<br /><span style="font-weight:400;font-size:0.8rem;">（沒生病可退回）</span></th>
+                <th class="num">省下保費自行投資<br /><span style="font-weight:400;font-size:0.8rem;">（複利滾存・隨時可用）</span></th>
+                <th class="num">兩者資產差距</th>
+              </tr>
+            </thead>
+            <tbody id="opportunity-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="blindspots">
+        <h2>⚠️ 3. 從精算角度看：這張保單的 3 大效益盲點</h2>
+        <div class="card-grid">
+          <div class="blindspot-card">
+            <h3>盲點一：最容易生病的年紀，槓桿反而最低</h3>
+            <p>34 歲（第 5 年）罹癌槓桿高達 6.7～10 倍，但統計上 30～45 歲罹患重度癌症機率極低。台灣男性真正高發期是 <strong>55 歲以後</strong>（早已繳滿 60 萬），屆時若罹患最常見的肺癌或肝癌，領 100 萬扣掉自己繳的 60 萬，保險公司實際只多貼 <strong>40 萬（1.67 倍）</strong>，面對動輒 150～300 萬的自費標靶與免疫療法遠遠不夠。</p>
+          </div>
+          <div class="blindspot-card">
+            <h3>盲點二：「還本 1.06 倍」的通膨與鎖死代價</h3>
+            <p>29 歲離 95 歲還有 <strong>66 年</strong>。把五、六十萬卡在保單裡數十年只多給 6%，年化報酬趨近於 0%。以年通膨 2% 估算，50 年後的 63.6 萬實質購買力僅剩現在的 <strong>23 萬元左右</strong>；而且若繳到第 5～10 年因買房或現金流壓力想解約，通常會虧損大量本金。</p>
+          </div>
+          <div class="blindspot-card">
+            <h3>盲點三：預算排擠效應（單押一種病）</h3>
+            <p>對 29 歲男性來說，一年 3 萬元的預算足以同時補齊<strong>重大傷病險＋定期癌症一次金＋醫療實支加強＋意外醫療</strong>。若把預算全押在單一終身防癌險，其他重大傷病與門診手術雜費缺口依然無法解決。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pros-cons">
+        <h2>⚖️ 4. 客觀優缺點大對決＆適合族群檢核</h2>
+        <div class="split-grid">
+          <div class="card-pro">
+            <h3>值得一看的 5 大優勢</h3>
+            <ul class="styled-list">
+              <li><strong>理賠型態正確（一次給付）</strong>：確診直接拿一筆現金，可用於自費標靶藥、免疫療法或停工生活費，不必硬住院。</li>
+              <li><strong>解決老後保費痛點</strong>：29 歲開始繳，49 歲繳完，50～95 歲整整 45 年不用再繳錢，不怕定期險老了漲價或續保上限。</li>
+              <li><strong>鎖定男性高發癌症加碼</strong>：大腸直腸癌與攝護腺癌皆是台灣男性中老年高發癌症，重度最高領 1.5 倍。</li>
+              <li><strong>豁免包含「意外失能」</strong>：繳費期間遇首次重度癌症或 1～6 級意外失能，後續保費全免且保障續存。</li>
+              <li><strong>強迫存錢與心理安全感</strong>：適合不習慣自己投資、或很在意「保費有去有回」的人，至少留下一筆不會消失的資產。</li>
+            </ul>
+          </div>
+
+          <div class="card-con">
+            <h3>不能忽略的 5 大缺點</h3>
+            <ul class="styled-list">
+              <li><strong>保費貴、救命槓桿偏低</strong>：同時包了「終身＋還本」，生病當下能動用的額外理賠金遠低於同預算的定期險。</li>
+              <li><strong>漏掉台灣男性前幾大殺手加碼</strong>：發生率與花費極高的<strong>肺癌、肝癌、口腔癌、食道癌</strong>皆無加碼，只賠 1 倍。</li>
+              <li><strong>第 1 保單年度幾乎無槓桿</strong>：第一年內不管罹患輕度或重度癌症，都只退還「年繳保費 × 1.06 倍」。</li>
+              <li><strong>附加項目點綴居多</strong>：攝護腺手術只賠保額 2%（2 萬）、健檢外溢折 1%，對實際醫療支出幫助有限。</li>
+              <li><strong>資金彈性極低</strong>：中途解約會虧損本金，無法像投資帳戶一樣遇到中風、買房或緊急用錢時隨時動用。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>家庭討論檢核：符合幾項才值得考慮這張？</h3>
+        <p class="muted">（可點擊勾選，若符合不到 2 項，建議先把預算留給「分頁 3」的精準補強方案）</p>
+        <ul class="checklist">
+          <li>
+            <input type="checkbox" id="fit1" />
+            <label for="fit1"><strong>舊保單缺口已全部補滿</strong>：已先補齊重大傷病、癌症一次金與醫療實支，現在純粹想用閒錢補「50～95 歲老後底氣」。</label>
+          </li>
+          <li>
+            <input type="checkbox" id="fit2" />
+            <label for="fit2"><strong>家族有相關病史</strong>：家族中有大腸直腸癌、攝護腺癌等男性特定癌症病史，想特別針對這類癌症鎖定終身加碼。</label>
+          </li>
+          <li>
+            <input type="checkbox" id="fit3" />
+            <label for="fit3"><strong>需要強迫存錢機制</strong>：如果不買這張保單，每個月省下來的兩千多元大概率也會花掉，不會拿去定期定額投資。</label>
+          </li>
+          <li>
+            <input type="checkbox" id="fit4" />
+            <label for="fit4"><strong>現金流完全無壓力</strong>：月繳兩千多對目前與未來 20 年的生活、買房或投資計畫完全不造成排擠。</label>
+          </li>
+        </ul>
+      </section>
+
+      <section id="questions">
+        <h2>💬 5. 業務員常見話術破解＆見面必問 5 題</h2>
+
+        <div class="pitch-card">
+          <div class="pitch-quote">話術 1：「沒生病會退 1.06 倍，等於免費送你終身保障！」</div>
+          <div class="pitch-truth">背後真相：天下沒有免費保障，你是用五、六十萬本金幾十年的利息與通膨損失，去換低保額保障。</div>
+          <div class="pitch-reply"><strong>你可以這樣回：</strong>「把錢鎖住幾十年只多 6%，連通膨都追不上，這其實是用利息在買保險。我想先看把『還本』拿掉後，純保障型一年要多少錢？」</div>
+        </div>
+
+        <div class="pitch-card">
+          <div class="pitch-quote">話術 2：「現在 29 歲最便宜，繳滿 20 年保障終身，老了不用繳！」</div>
+          <div class="pitch-truth">背後真相：30～40 年後的 100 萬購買力大縮水，且把年輕時最該累積資產的現金流先卡死了。</div>
+          <div class="pitch-reply"><strong>你可以這樣回：</strong>「我看過我的保單健檢，我目前『重大傷病』是 0 元、實支實付雜費也偏低，我想先把預算拿去把這兩個缺口補高，而不是只買單一終身防癌。」</div>
+        </div>
+
+        <div class="pitch-card">
+          <div class="pitch-quote">話術 3：「一個月才兩千多，少吃兩頓大餐就有了，沒什麼壓力！」</div>
+          <div class="pitch-truth">背後真相：把大金額拆小降低痛感（錨定效應），20 年總繳 50～60 萬其實是大承諾，中途反悔會虧本金。</div>
+          <div class="pitch-reply"><strong>你可以這樣回：</strong>「月繳看起來不多，但 20 年總繳要五、六十萬，對我來說是大預算。可以給我看這張保單第 5 年、第 10 年的解約金表嗎？」</div>
+        </div>
+
+        <div class="pitch-card">
+          <div class="pitch-quote">話術 4：「男性專屬，針對攝護腺、大腸癌加碼到 1.5 倍！」</div>
+          <div class="pitch-truth">背後真相：台灣男性高發的肺癌、肝癌、口腔癌都沒加碼，而且特定手術只賠保額 2%（2 萬）。</div>
+          <div class="pitch-reply"><strong>你可以這樣回：</strong>「我看簡章，肺癌跟肝癌沒有加碼，而且完全不賠中風、洗腎這類非癌症重大傷病。可以先幫我試算『定期重大傷病險』嗎？」</div>
+        </div>
+
+        <h3>見面時直接拿這 5 題問業務員（可當場勾選確認）</h3>
+        <ul class="checklist">
+          <li>
+            <input type="checkbox" id="q1" />
+            <label for="q1"><strong>問精確數字：</strong>「這份報價買到的『保額』是多少？年繳多少？20 年總繳多少？」（算看看保額 ÷ 總繳是否不到 2 倍）</label>
+          </li>
+          <li>
+            <input type="checkbox" id="q2" />
+            <label for="q2"><strong>問契約終止條件：</strong>「第 2 年後如果不幸領了『重度癌症保險金』，保單會直接終止，還是繼續有效？」（請對方翻正式條款確認）</label>
+          </li>
+          <li>
+            <input type="checkbox" id="q3" />
+            <label for="q3"><strong>問等待期與初期定義：</strong>「這張的『等待期』是幾天（通常 90 天）？可以給我看條款裡『初期／輕度癌症』的除外清單嗎？」</label>
+          </li>
+          <li>
+            <input type="checkbox" id="q4" />
+            <label for="q4"><strong>問高槓桿替代方案：</strong>「如果用一樣的預算，改買『定期重大傷病險』＋『定期癌症一次金』，可以買到多少保額？」</label>
+          </li>
+          <li>
+            <input type="checkbox" id="q5" />
+            <label for="q5"><strong>問中途反悔代價：</strong>「如果繳了 5 年或 10 年後想停繳，選擇『解約』或『減額繳清』大概會損失多少？請給我解約金表。」</label>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: 補強建議與預算對決                                   -->
+    <!-- ========================================================= -->
+    <div class="tab-panel" id="tab-plan" role="tabpanel">
+
+      <section id="plan-vs">
+        <h2>⚔️ 1. 預算對決：買《豪愛守護》vs. 精準補強缺口</h2>
+        <p class="muted">把你「現有保單的 4 大缺口」放進來一起看，同樣（甚至更低）的預算，兩種做法帶來的保護力差距非常驚人：</p>
+
+        <div class="table-hint">← 表格可左右滑動檢視 →</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>方案 A：單買《豪愛守護》<br /><span style="font-weight:400;font-size:0.8rem;">（終身還本癌症險 100 萬）</span></th>
+                <th>方案 B：精準補強組合（推薦）<br /><span style="font-weight:400;font-size:0.8rem;">（重大傷病＋定期防癌＋實支/意外補強）</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>29 歲預估年繳保費</strong></td>
+                <td>約 <strong>30,000 元/年</strong>（月繳約 2,640 元）</td>
+                <td>約 <strong>12,000 ～ 20,000 元/年</strong>（月繳約 1,000 ～ 1,670 元）<br /><span class="tag tag-pos">每年反倒省下 1 萬～1.8 萬！</span></td>
+              </tr>
+              <tr>
+                <td><strong>重度癌症一次金總額</strong><br /><span class="muted">（含舊保單 18 萬）</span></td>
+                <td><strong>118 萬</strong>（特定 9 項 168 萬）<br /><span class="tag tag-neg">第 1 年只退保費 × 1.06</span></td>
+                <td><strong>218 萬 ～ 318 萬元</strong><br /><span class="tag tag-pos">所有重度癌症一律高額理賠（含肺/肝/胃癌）</span></td>
+              </tr>
+              <tr>
+                <td><strong>非癌症重大傷病</strong><br /><span class="muted">（中風、洗腎、免疫疾病等）</span></td>
+                <td><strong>0 元（完全不賠）</strong></td>
+                <td><strong>100 萬 ～ 200 萬元</strong>（領健保重大傷病卡即理賠）</td>
+              </tr>
+              <tr>
+                <td><strong>初期 / 輕度癌症</strong><br /><span class="muted">（含舊保單 18 萬）</span></td>
+                <td><strong>28 萬</strong>（舊 18 萬＋新 10 萬）</td>
+                <td><strong>28 萬 ～ 38 萬</strong>（舊 18 萬＋定期防癌初期 10～20 萬）</td>
+              </tr>
+              <tr>
+                <td><strong>醫療實支雜費 / 門診手術</strong></td>
+                <td><strong>維持原缺口</strong>（雜費 8.4 萬、門診實支 0）</td>
+                <td><strong>透過自負額實支或調高計畫補齊</strong>（雜費拉至 25～30 萬＋補門診手術）</td>
+              </tr>
+              <tr>
+                <td><strong>意外醫療實支實付</strong></td>
+                <td><strong>維持原缺口</strong>（3 萬元）</td>
+                <td><strong>補強至 8～10 萬元</strong>（骨折自費鋼板更安心）</td>
+              </tr>
+              <tr>
+                <td><strong>資金彈性與風險</strong></td>
+                <td>綁約 20 年、中途解約虧大本金；滿期後 50～95 歲免繳。</td>
+                <td>一年期保證續保彈性極高；老後保費會隨年紀調漲，但省下的錢拿去投資滾存，老後可直接靠資產自保。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="plan-priority">
+        <h2>🎯 2. 針對你的缺口：4 大補強優先順序與挑選眉角</h2>
+        <p class="muted">既然你發現自己沒有「重大傷病」，這確實是最該優先處理的項目！以下按輕重緩急排序，幫你整理挑選時必須盯緊的條件：</p>
+
+        <div class="priority-card p1">
+          <div class="priority-head">
+            <span class="priority-title">第一優先：定期「重大傷病險」（建議保額 100 萬 ～ 200 萬）</span>
+            <span class="tag tag-neg">29 歲預估約 3,500 ～ 10,000 元/年</span>
+          </div>
+          <p><strong>為什麼首選它？</strong> 健保署核發的「重大傷病卡」涵蓋 <strong>300 多項疾病</strong>，包含<strong>需積極或長期治療之癌症（占理賠大宗）</strong>，以及腦中風、慢性腎衰竭洗腎、重大創傷、全身性自體免疫疾病（如紅斑性狼瘡）、罕病等。只要拿到健保署重大傷病證明就理賠整筆現金，<strong>理賠定義最客觀、爭議最少</strong>，一張就能同時補上「重大傷病 0 元」跟「癌症一次金不足」兩大缺口！</p>
+          <p class="muted" style="margin-bottom:0;"><strong>挑選 3 個眉角：</strong>① 選<strong>無還本、一年期「保證續保」</strong>（槓桿最高，別買貴鬆鬆的終身還本重大傷病）；② 確認<strong>「慢性精神病」理賠不打折</strong>（部分商品只賠 20%～30%，條款要看清楚）；③ 確認是「第一年就全額理賠」還是「第一年僅退保費」（多數定期險過 30 天等待期即全額賠，少數第 1 年退保費）。</p>
+        </div>
+
+        <div class="priority-card p2">
+          <div class="priority-head">
+            <span class="priority-title">第二優先：定期「癌症一次金」（建議保額 100 萬）</span>
+            <span class="tag tag-warn">29 歲預估約 1,500 ～ 2,500 元/年</span>
+          </div>
+          <p><strong>為什麼搭配它？</strong> 重大傷病險雖然涵蓋重度癌症，但<strong>不賠「原位癌／第一期初期癌症」</strong>。在重大傷病險之外，附加一張純定期的「癌症一次金」保費極便宜，既能把初期／輕度癌症再墊高，萬一不幸罹患重度癌症，更能跟重大傷病險<strong>雙重疊加理賠（合計 200～300 萬以上）</strong>，徹底解決標靶藥與免疫療法的龐大現金壓力。</p>
+          <p class="muted" style="margin-bottom:0;"><strong>挑選眉角：</strong>看重「一次給付金額」與「保證續保」即可；不需要再買「癌症住院日額／化放療」類的療程型，因為你舊保單的療程型已經非常強了。</p>
+        </div>
+
+        <div class="priority-card p3">
+          <div class="priority-head">
+            <span class="priority-title">第三優先：補強「醫療實支實付」（拉高雜費＋補門診手術）</span>
+            <span class="tag tag-info">29 歲預估約 3,000 ～ 6,000 元/年</span>
+          </div>
+          <p><strong>為什麼要注意這項？</strong> 你的實支雜費只有 8.4 萬、每日病房 1,700 元，而且<strong>實支門診手術是 0 元</strong>。由於 2024 年 7 月起台灣實支實付全面改為<strong>「正本理賠（損失填補原則）」</strong>，不能再像以前買兩張副本實支重複領，但有兩個標準解法：</p>
+          <ul class="styled-list" style="margin-top:0.3rem; font-size:0.93rem;">
+            <li><strong>做法 A（先問原公司）</strong>：詢問原保險公司，現有這張實支實付附約能否直接「調高計畫別」？或是該公司有無推出可疊加的「自負額實支實付」？</li>
+            <li><strong>做法 B（加買「自負額實支實付」）</strong>：例如買一張「自負額 8 萬、上限 30 萬」的實支實付，8 萬以內由舊保單賠，超過 8 萬的部分（8 萬～30 萬）由新保單接手賠，同時確認新保單有無涵蓋<strong>門診手術與門診手術雜費</strong>！</li>
           </ul>
         </div>
 
-        <div class="card-con">
-          <h3>不能忽略的 5 大缺點</h3>
-          <ul class="styled-list">
-            <li><strong>保費貴、救命槓桿偏低</strong>：同時包了「終身＋還本」，生病當下能動用的額外理賠金遠低於同預算的定期險。</li>
-            <li><strong>漏掉台灣男性前幾大殺手加碼</strong>：發生率與花費極高的<strong>肺癌、肝癌、口腔癌、食道癌</strong>皆無加碼，只賠 1 倍。</li>
-            <li><strong>第 1 保單年度幾乎無槓桿</strong>：第一年內不管罹患輕度或重度癌症，都只退還「年繳保費 × 1.06 倍」。</li>
-            <li><strong>附加項目點綴居多</strong>：攝護腺手術只賠保額 2%（2 萬）、健檢外溢折 1%，對實際醫療支出幫助有限。</li>
-            <li><strong>資金彈性極低</strong>：中途解約會虧損本金，無法像投資帳戶一樣遇到中風、買房或緊急用錢時隨時動用。</li>
-          </ul>
+        <div class="priority-card p4">
+          <div class="priority-head">
+            <span class="priority-title">第四優先：順手加強「意外醫療實支實付」（3 萬 → 8～10 萬）</span>
+            <span class="tag tag-pos">29 歲預估約 1,000 ～ 1,800 元/年</span>
+          </div>
+          <p style="margin-bottom:0;">意外險保費看職業等級（一般內勤工程師為最低的職業等級 1），保費非常便宜。在原有壽險附約或搭配一張產險意外險，把意外醫療實支拉到 8～10 萬，順便把意外身故／失能往上墊高，花小錢就能把日常通勤與運動風險鎖好。</p>
         </div>
-      </div>
 
-      <h3>家庭討論檢核：符合幾項才值得考慮這張？</h3>
-      <p class="muted">（可點擊勾選，若符合不到 2 項，建議先把預算留給高保障定期險或投資）</p>
-      <ul class="checklist" id="fit-checklist">
-        <li>
-          <input type="checkbox" id="fit1" />
-          <label for="fit1"><strong>舊保單已經很完整</strong>：檢視現有保單後，實支實付、意外險、定期重大傷病／癌症額度都已足夠，現在純粹想補「50～95 歲老後底氣」。</label>
-        </li>
-        <li>
-          <input type="checkbox" id="fit2" />
-          <label for="fit2"><strong>家族有相關病史</strong>：家族中有大腸直腸癌、攝護腺癌等男性特定癌症病史，想特別針對這類癌症鎖定終身加碼。</label>
-        </li>
-        <li>
-          <input type="checkbox" id="fit3" />
-          <label for="fit3"><strong>需要強迫存錢機制</strong>：如果不買這張保單，每個月省下來的兩千多元大概率也會花掉，不會拿去定期定額投資。</label>
-        </li>
-        <li>
-          <input type="checkbox" id="fit4" />
-          <label for="fit4"><strong>現金流完全無壓力</strong>：月繳兩千多對目前與未來 20 年的生活、買房或投資計畫完全不造成排擠。</label>
-        </li>
-      </ul>
-    </section>
+        <div class="callout callout-info">
+          <strong>附註：怎麼搭配「主約」最省錢？</strong><br />
+          多數高 CP 值的定期重大傷病、定期癌症一次金都是「附約」，投保時需搭配一個便宜的「主約」（例如最低保額的終身壽險或平準定期壽險，年繳約 2,000～4,000 元）。<strong>重要技巧：</strong>如果原保險公司就有不錯的定期重大傷病／癌症附約，直接附加在你「現有主約」下面（省掉新主約費）最划算；但若原公司商品條件差或保費貴，透過<strong>保經（保險經紀人）</strong>跨公司搭配「便宜主約＋高 CP 附約」通常整體更省！
+        </div>
+      </section>
 
-    <!-- Section 5: Sales Pitches & 5 Questions -->
-    <section id="questions">
-      <h2>5. 業務員常見話術破解＆見面必問 5 題</h2>
+      <section id="plan-builder">
+        <h2>🎛️ 3. 互動補強試算器：看看你的預算能換到多少保障？</h2>
+        <p class="muted">勾選你想補強的項目，即時對照「年繳預算」與「原本《豪愛守護》年繳 30,000 元」的差距（金額為 29 歲男性 1 類職業之市場常見區間估計值）：</p>
 
-      <h3>業務員常見 4 大話術怎麼應對？</h3>
+        <div class="plan-builder">
+          <div class="plan-options" id="plan-options">
+            <label class="plan-opt selected">
+              <input type="checkbox" checked data-cost="4500" data-ci="100" data-cancer="100" />
+              <div>
+                <strong>定期重大傷病險 100 萬</strong>（含癌症＋300 多項重大傷病）<br />
+                <span class="muted">預估年費約 4,500 元/年｜立即補齊重大傷病 0 元缺口</span>
+              </div>
+            </label>
 
-      <div class="pitch-card">
-        <div class="pitch-quote">話術 1：「沒生病會退 1.06 倍，等於免費送你終身保障！」</div>
-        <div class="pitch-truth">背後真相：天下沒有免費保障，你是用五、六十萬本金幾十年的利息與通膨損失，去換低保額保障。</div>
-        <div class="pitch-reply"><strong>你可以這樣回：</strong>「把錢鎖住幾十年只多 6%，連通膨都追不上，這其實是用利息在買保險。我想先看把『還本』拿掉後，純保障型一年要多少錢？」</div>
-      </div>
+            <label class="plan-opt selected">
+              <input type="checkbox" checked data-cost="4500" data-ci="100" data-cancer="100" />
+              <div>
+                <strong>再加碼重大傷病險 ＋100 萬（合計 200 萬）</strong><br />
+                <span class="muted">預估年費約 ＋4,500 元/年｜生大病現金更充裕</span>
+              </div>
+            </label>
 
-      <div class="pitch-card">
-        <div class="pitch-quote">話術 2：「現在 29 歲最便宜，繳滿 20 年保障終身，老了不用繳！」</div>
-        <div class="pitch-truth">背後真相：30～40 年後的 100 萬購買力大縮水，且把年輕時最該累積資產的現金流先卡死了。</div>
-        <div class="pitch-reply"><strong>你可以這樣回：</strong>「我現在 29 歲，萬一生病需要的是『夠大筆的現金』，不是 70 歲後的 100 萬。用同樣預算買定期重大傷病險，現在可以買到多少保額？」</div>
-      </div>
+            <label class="plan-opt selected">
+              <input type="checkbox" checked data-cost="2000" data-ci="0" data-cancer="100" />
+              <div>
+                <strong>定期癌症一次金 100 萬</strong>（補齊初期/輕度癌＋疊加重度癌症）<br />
+                <span class="muted">預估年費約 2,000 元/年｜重度癌症可與重大傷病雙重理賠</span>
+              </div>
+            </label>
 
-      <div class="pitch-card">
-        <div class="pitch-quote">話術 3：「一個月才兩千多，少吃兩頓大餐就有了，沒什麼壓力！」</div>
-        <div class="pitch-truth">背後真相：把大金額拆小降低痛感（錨定效應），20 年總繳 50～60 萬其實是大承諾，中途反悔會虧本金。</div>
-        <div class="pitch-reply"><strong>你可以這樣回：</strong>「月繳看起來不多，但 20 年總繳要五、六十萬，對我來說是大預算。可以給我看這張保單第 5 年、第 10 年的解約金表嗎？」</div>
-      </div>
+            <label class="plan-opt selected">
+              <input type="checkbox" checked data-cost="4500" data-ci="0" data-cancer="0" />
+              <div>
+                <strong>醫療實支實付補強（自負額實支或調高計畫）</strong><br />
+                <span class="muted">預估年費約 4,500 元/年｜拉高住院雜費至 25～30 萬＋補門診手術</span>
+              </div>
+            </label>
 
-      <div class="pitch-card">
-        <div class="pitch-quote">話術 4：「男性專屬，針對攝護腺、大腸癌加碼到 1.5 倍！」</div>
-        <div class="pitch-truth">背後真相：台灣男性高發的肺癌、肝癌、口腔癌都沒加碼，而且特定手術只賠保額 2%（2 萬）。</div>
-        <div class="pitch-reply"><strong>你可以這樣回：</strong>「我看簡章，肺癌跟肝癌沒有加碼，而且第 1 年確診只退保費 1.06 倍，感覺保障範圍比『重大傷病險』窄很多耶？」</div>
-      </div>
+            <label class="plan-opt">
+              <input type="checkbox" data-cost="1500" data-ci="0" data-cancer="0" />
+              <div>
+                <strong>意外醫療實支加強（＋5～7 萬）＋意外日額</strong><br />
+                <span class="muted">預估年費約 1,500 元/年｜補強骨折自費醫材</span>
+              </div>
+            </label>
 
-      <h3>見面時直接拿這 5 題問業務員（可當場勾選確認）</h3>
-      <ul class="checklist" id="ask-checklist">
-        <li>
-          <input type="checkbox" id="q1" />
-          <label for="q1"><strong>問精確數字：</strong>「這份報價買到的『保額』是多少？年繳多少？20 年總繳多少？」（算看看保額 ÷ 總繳是否不到 2 倍）</label>
-        </li>
-        <li>
-          <input type="checkbox" id="q2" />
-          <label for="q2"><strong>問契約終止條件：</strong>「第 2 年後如果不幸領了『重度癌症保險金』，保單會直接終止，還是繼續有效？」（請對方翻正式條款確認）</label>
-        </li>
-        <li>
-          <input type="checkbox" id="q3" />
-          <label for="q3"><strong>問等待期與初期定義：</strong>「這張的『等待期』是幾天（通常 90 天）？可以給我看條款裡『初期／輕度癌症』的除外清單嗎？」</label>
-        </li>
-        <li>
-          <input type="checkbox" id="q4" />
-          <label for="q4"><strong>問高槓桿替代方案：</strong>「如果用一樣的預算，改買『定期癌症一次金』或『重大傷病險』，可以買到多少保額？」</label>
-        </li>
-        <li>
-          <input type="checkbox" id="q5" />
-          <label for="q5"><strong>問中途反悔代價：</strong>「如果繳了 5 年或 10 年後想停繳，選擇『解約』或『減額繳清』大概會損失多少？請給我解約金表。」</label>
-        </li>
-      </ul>
+            <label class="plan-opt">
+              <input type="checkbox" data-cost="3000" data-ci="0" data-cancer="0" />
+              <div>
+                <strong>若跨公司投保：搭配最低額度主約費用</strong><br />
+                <span class="muted">預估年費約 3,000 元/年（若可掛在原公司舊主約下則免此筆）</span>
+              </div>
+            </label>
+          </div>
 
-      <div class="callout callout-success">
-        <strong>這次見面的最高原則：「只聽、只拿資料、現場不簽名」</strong><br />
-        請業務員把 <strong>1. 舊保單完整整理表</strong> 與 <strong>2. 這張新保單的完整建議書（含解約金表）</strong> 傳電子檔給你，回家先確認舊保單的保障缺口，再跟家人一起算清楚現金流做決定！
-      </div>
-    </section>
+          <div class="plan-summary">
+            <div>
+              <div class="plan-sum-label">預估補強年繳 / 月繳</div>
+              <div class="plan-sum-val" id="pb-cost">15,500 元/年</div>
+              <div class="plan-sum-label" id="pb-monthly">（約 1,292 元/月）</div>
+            </div>
+            <div>
+              <div class="plan-sum-label">比《豪愛守護》年省</div>
+              <div class="plan-sum-val highlight" id="pb-save">省 14,500 元/年</div>
+              <div class="plan-sum-label">省下的錢可自由投資複利</div>
+            </div>
+            <div>
+              <div class="plan-sum-label">重大傷病一次金（非癌大病）</div>
+              <div class="plan-sum-val" id="pb-ci">200 萬元</div>
+              <div class="plan-sum-label">原本 0 元 → 立即補滿</div>
+            </div>
+            <div>
+              <div class="plan-sum-label">重度癌症一次金（含舊 18 萬）</div>
+              <div class="plan-sum-val highlight" id="pb-cancer">318 萬元</div>
+              <div class="plan-sum-label">原本僅 18 萬 → 瞬間升級</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="plan-action">
+        <h2>✅ 4. 下一步跟業務員見面的行動清單</h2>
+        <ul class="checklist">
+          <li>
+            <input type="checkbox" id="act1" />
+            <label for="act1"><strong>先查「壽險公會保險存摺」</strong>：確認名下在「別家保險公司」是否還有父母早期幫忙買的保單，避免漏看或重複保。</label>
+          </li>
+          <li>
+            <input type="checkbox" id="act2" />
+            <label for="act2"><strong>請業務員列出「舊保單清單與年繳保費」</strong>：先確認你現在一年已經繳多少錢、各主附約何時滿期，尤其標記出「失能險」絕對不動。</label>
+          </li>
+          <li>
+            <input type="checkbox" id="act3" />
+            <label for="act3"><strong>主動提出你的需求，而非只聽他推《豪愛守護》</strong>：直接問他「你們家有沒有『一年期無還本重大傷病附約』、『定期癌症一次金』，以及我現有的實支實付能不能調高雜費或加自負額？」</label>
+          </li>
+          <li>
+            <input type="checkbox" id="act4" />
+            <label for="act4"><strong>跨家比較再決定</strong>：如果單一保險公司沒有好條件的重大傷病或自負額實支（多數大型壽險公司的定期重大傷病較貴或限制較多），不妨找 1～2 位信任的保經出「跨公司組合建議書」來對比。</label>
+          </li>
+          <li>
+            <input type="checkbox" id="act5" />
+            <label for="act5"><strong>堅持最高原則：現場只拿建議書電子檔，回家跟家人討論、算完數字再簽名！</strong></label>
+          </li>
+        </ul>
+      </section>
+    </div>
 
   </main>
 
   <footer>
-    <p>本報告係依據《豪愛守護 防癌終身健康保險 (C*A)》簡介內容與 29～30 歲男性常見保費區間整理，僅供家庭財務與保險評估討論使用。<br />實際費率、等待期、癌症分級定義與解約金數值，請以保險公司正式建議書與保單條款為準。</p>
+    <p>本報告係依據 2026/11/29 個人保單健檢報表（僅含該業務員服務之保單）與《豪愛守護 防癌終身健康保險 (C*A)》簡介整理，僅供家庭討論與財務規劃參考。<br />為保護隱私，本頁面已移除真實姓名，可安心放上 GitHub Pages 分享檢視。實際費率與理賠定義請以各保險公司正式條款為準。</p>
   </footer>
 
   <script>
+    // ==========================================
+    // 1. Tab Switching Logic
+    // ==========================================
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    const subNavMap = {
+      'tab-current': document.getElementById('subnav-current'),
+      'tab-new': document.getElementById('subnav-new'),
+      'tab-plan': document.getElementById('subnav-plan')
+    };
+
+    function switchTab(targetId, scrollToTop = true) {
+      tabButtons.forEach((btn) => {
+        const isActive = btn.dataset.tab === targetId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      tabPanels.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === targetId);
+      });
+
+      Object.keys(subNavMap).forEach((key) => {
+        subNavMap[key].style.display = key === targetId ? 'flex' : 'none';
+      });
+
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // ==========================================
+    // 2. 《豪愛守護》Actuarial Calculator
+    // ==========================================
     const fmtWan = (num) => {
       const wan = num / 10000;
       return (Number.isInteger(wan) ? wan.toFixed(0) : wan.toFixed(1)) + ' 萬';
@@ -933,10 +1692,9 @@
 
       const total20 = annual * 20;
       const refund20 = total20 * 1.06;
-      const monthlyEst = Math.round(annual * 0.088); // Taiwan standard monthly factor ~0.088
+      const monthlyEst = Math.round(annual * 0.088);
       const savedAnnual = Math.max(0, annual - termCost);
 
-      // Update KPI cards
       document.getElementById('kpi-total').textContent = '約 ' + fmtWan(total20);
       document.getElementById('kpi-annual').textContent =
         `年繳 ${fmtCurrency(annual)}（月繳約 ${fmtCurrency(monthlyEst)}）`;
@@ -947,12 +1705,11 @@
       document.getElementById('calc-note').textContent =
         `目前設定：20 年總繳 ${fmtWan(total20)}｜改買定期險每年省下約 ${fmtWan(savedAnnual)}（約 ${fmtCurrency(savedAnnual / 12)}/月）可投入複利`;
 
-      // Update Table A (Actuarial)
       const milestones = [
-        { year: 5, age: 34, label: '第 5 年（34 歲）' },
-        { year: 10, age: 39, label: '第 10 年（39 歲）' },
-        { year: 15, age: 44, label: '第 15 年（44 歲）' },
-        { year: 20, age: 49, label: '第 20 年（49 歲）<br><span class="muted">含 50～95 歲</span>' }
+        { year: 5, label: '第 5 年（34 歲）' },
+        { year: 10, label: '第 10 年（39 歲）' },
+        { year: 15, label: '第 15 年（44 歲）' },
+        { year: 20, label: '第 20 年（49 歲）<br><span class="muted">含 50～95 歲</span>' }
       ];
 
       const tbodyA = document.getElementById('actuarial-tbody');
@@ -996,7 +1753,6 @@
         tbodyA.appendChild(tr);
       });
 
-      // Update Table B (Opportunity Cost)
       const fvAnnuity = (pmt, r, n) => {
         if (r === 0) return pmt * n;
         return pmt * ((Math.pow(1 + r, n) - 1) / r);
@@ -1040,7 +1796,6 @@
       });
     }
 
-    // Bind calculator inputs
     ['input-annual', 'input-coverage', 'input-term', 'input-rate'].forEach((id) => {
       document.getElementById(id).addEventListener('input', updateCalculations);
     });
@@ -1053,7 +1808,54 @@
       updateCalculations();
     });
 
-    // Checklist styling toggle
+    // ==========================================
+    // 3. Interactive Plan Builder (Tab 3)
+    // ==========================================
+    const planOptions = document.querySelectorAll('#plan-options .plan-opt');
+
+    function updatePlanBuilder() {
+      let totalCost = 0;
+      let totalCI = 0;
+      let totalCancerExtra = 0;
+
+      planOptions.forEach((opt) => {
+        const cb = opt.querySelector('input[type="checkbox"]');
+        opt.classList.toggle('selected', cb.checked);
+        if (cb.checked) {
+          totalCost += Number(cb.dataset.cost || 0);
+          totalCI += Number(cb.dataset.ci || 0);
+          totalCancerExtra += Number(cb.dataset.cancer || 0);
+        }
+      });
+
+      const monthly = Math.round(totalCost / 12);
+      const saveVsNew = 30000 - totalCost;
+      const totalCancer = 18 + totalCancerExtra;
+
+      document.getElementById('pb-cost').textContent = fmtCurrency(totalCost) + '/年';
+      document.getElementById('pb-monthly').textContent = `（約 ${fmtCurrency(monthly)}/月）`;
+
+      const saveEl = document.getElementById('pb-save');
+      if (saveVsNew >= 0) {
+        saveEl.textContent = `省 ${fmtCurrency(saveVsNew)}/年`;
+        saveEl.style.color = '#4ade80';
+      } else {
+        saveEl.textContent = `多 ${fmtCurrency(Math.abs(saveVsNew))}/年`;
+        saveEl.style.color = '#fbbf24';
+      }
+
+      document.getElementById('pb-ci').textContent = totalCI + ' 萬元';
+      document.getElementById('pb-cancer').textContent = totalCancer + ' 萬元';
+    }
+
+    planOptions.forEach((opt) => {
+      const cb = opt.querySelector('input[type="checkbox"]');
+      cb.addEventListener('change', updatePlanBuilder);
+    });
+
+    // ==========================================
+    // 4. Checklist Styling Toggle
+    // ==========================================
     document.querySelectorAll('.checklist li').forEach((li) => {
       const cb = li.querySelector('input[type="checkbox"]');
       li.addEventListener('click', (e) => {
@@ -1069,6 +1871,7 @@
 
     // Initial render
     updateCalculations();
+    updatePlanBuilder();
   </script>
 </body>
 </html>
